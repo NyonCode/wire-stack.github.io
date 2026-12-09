@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="cs" data-search-index="search-index.json">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WireStack — Tabulky, formuláře a administrace pro Laravel a Livewire</title>
+    <meta name="description" content="WireStack je open-source administrační vrstva pro Laravel a Livewire: tabulky, formuláře, resources a hotové části administrace, které přidáváte postupně po jednotlivých balíčcích.">
+    <link rel="canonical" href="https://wirestack.nyoncode.cz/cs/">
+    <link rel="alternate" hreflang="en" href="https://wirestack.nyoncode.cz/">
+    <link rel="alternate" hreflang="cs" href="https://wirestack.nyoncode.cz/cs/">
+    <link rel="alternate" hreflang="x-default" href="https://wirestack.nyoncode.cz/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WireStack Docs">
+    <meta property="og:locale" content="cs">
+    <meta property="og:title" content="WireStack — Tabulky, formuláře a administrace pro Laravel a Livewire">
+    <meta property="og:description" content="WireStack je open-source administrační vrstva pro Laravel a Livewire: tabulky, formuláře, resources a hotové části administrace, které přidáváte postupně po jednotlivých balíčcích.">
+    <meta property="og:url" content="https://wirestack.nyoncode.cz/cs/">
+    <meta property="og:image" content="https://wirestack.nyoncode.cz/cs/assets/brand/github/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wirestack.nyoncode.cz/cs/assets/brand/github/social-preview.png">
+    <meta name="twitter:title" content="WireStack — Tabulky, formuláře a administrace pro Laravel a Livewire">
+    <meta name="twitter:description" content="WireStack je open-source administrační vrstva pro Laravel a Livewire: tabulky, formuláře, resources a hotové části administrace, které přidáváte postupně po jednotlivých balíčcích.">
+    <script>
+        // Landing page only: if the visitor previously chose a non-default
+        // language (and the choice is still fresh), send them to it. Explicit
+        // navigation elsewhere always wins; deep pages never auto-redirect.
+        (function () {
+            try {
+                var s = {"storageKey":"wire-docs-locale","maxAgeDays":90,"current":"cs","default":"en","paths":{"en":"","cs":"cs"}};
+                if (!s.storageKey) return;
+
+                // A ?lang= marker means the visitor just picked this language in
+                // the switcher (the language links on this page carry it). Store
+                // the choice and stand down — without this the redirect below
+                // would bounce the switch straight back to the old language, and
+                // the home page could never be switched at all.
+                var explicit = new URLSearchParams(location.search).get('lang');
+                if (explicit && s.paths && Object.prototype.hasOwnProperty.call(s.paths, explicit)) {
+                    localStorage.setItem(s.storageKey, JSON.stringify({ code: explicit, ts: Date.now() }));
+                    if (explicit === s.current) {
+                        // Drop the marker again so the address bar stays clean;
+                        // the preference is remembered, not carried in the URL.
+                        if (history.replaceState) {
+                            history.replaceState(null, '', location.pathname + location.hash);
+                        }
+                        return;
+                    }
+                    // A marker for another language (a shared link, say) falls
+                    // through: the redirect below carries the visitor over.
+                }
+
+                var raw = localStorage.getItem(s.storageKey);
+                var pref = raw ? JSON.parse(raw) : null;
+                if (s.current === s.default && pref && pref.code && pref.code !== s.default) {
+                    var fresh = pref.ts && (Date.now() - pref.ts) < s.maxAgeDays * 864e5;
+                    var path = s.paths ? s.paths[pref.code] : '';
+                    if (fresh && path) {
+                        location.replace('./' + path + '/');
+                        return;
+                    }
+                }
+                localStorage.setItem(s.storageKey, JSON.stringify({ code: s.current, ts: Date.now() }));
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/site.css">
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('wire-docs-theme');
+                var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <script>
+        // Opt into entrance/scroll motion unless the visitor prefers less of it.
+        try {
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('has-motion');
+            }
+        } catch (e) {}
+    </script>
+    <script defer src="assets/gsap.min.js"></script>
+    <script defer src="assets/scrolltrigger.min.js"></script>
+    <script defer src="assets/site.js"></script>
+</head>
+<body
+    class="docs-body"
+    data-copy-label="Kopírovat"
+    data-copied-label="Zkopírováno"
+    data-copy-aria-label="Kopírovat kód"
+>
+    <div class="site-shell">
+        <aside class="site-sidebar" data-sidebar>
+            <div class="sidebar-header">
+                <a class="brand-link" href="./">
+                    <span class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><defs><linearGradient id="ws-mark-g0" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><linearGradient id="ws-mark-g1" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#EDAD20"/><stop offset="0.1" stop-color="#ECA61B"/><stop offset="0.2" stop-color="#ECA016"/><stop offset="0.3" stop-color="#EA9810"/><stop offset="0.4" stop-color="#E98E0D"/><stop offset="0.5" stop-color="#EB810E"/><stop offset="0.6" stop-color="#EC7413"/><stop offset="0.7" stop-color="#EC6819"/><stop offset="0.8" stop-color="#E85827"/><stop offset="0.9" stop-color="#E54937"/><stop offset="1.0" stop-color="#E4423F"/></linearGradient><linearGradient id="ws-mark-g2" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><linearGradient id="ws-mark-g3" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#EDAD20"/><stop offset="0.1" stop-color="#ECA61B"/><stop offset="0.2" stop-color="#ECA016"/><stop offset="0.3" stop-color="#EA9810"/><stop offset="0.4" stop-color="#E98E0D"/><stop offset="0.5" stop-color="#EB810E"/><stop offset="0.6" stop-color="#EC7413"/><stop offset="0.7" stop-color="#EC6819"/><stop offset="0.8" stop-color="#E85827"/><stop offset="0.9" stop-color="#E54937"/><stop offset="1.0" stop-color="#E4423F"/></linearGradient><linearGradient id="ws-mark-g4" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><filter id="ws-mark-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter><clipPath id="ws-mark-c0"><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z"/></clipPath><clipPath id="ws-mark-c1"><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z"/></clipPath><clipPath id="ws-mark-c3"><path d="M23.16 31.39A1.01 1.01 0 0 1 23.92 31.39L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L43.23 55.11A1.01 1.01 0 0 1 42.46 55.12L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z"/></clipPath><linearGradient id="ws-mark-x0" gradientUnits="userSpaceOnUse" x1="30.0" y1="0" x2="34.5" y2="0"><stop offset="0" stop-color="#D35A0A" stop-opacity="0"/><stop offset="1" stop-color="#D35A0A" stop-opacity=".12"/></linearGradient></defs><path d="M46.21 41.01A1.01 1.01 0 0 1 46.99 41.01L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L30.52 60.45A5.92 5.92 0 0 1 22.77 57.28L22.77 57.28A5.92 5.92 0 0 1 25.93 49.53Z" fill="url(#ws-mark-g4)"/><path d="M23.16 31.39A1.01 1.01 0 0 1 23.92 31.39L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L43.23 55.11A1.01 1.01 0 0 1 42.46 55.12L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" fill="url(#ws-mark-g3)"/><g clip-path="url(#ws-mark-c3)"><path d="M42.83 23.42A1.01 1.01 0 0 1 43.59 23.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L23.22 47.09A1.01 1.01 0 0 1 22.46 47.10L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" transform="translate(0 3.2)" fill="#C2380F" filter="url(#ws-mark-sh)"/></g><path d="M42.83 23.42A1.01 1.01 0 0 1 43.59 23.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L23.22 47.09A1.01 1.01 0 0 1 22.46 47.10L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" fill="url(#ws-mark-g2)"/><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" fill="url(#ws-mark-g1)"/><g clip-path="url(#ws-mark-c1)"><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" transform="translate(0 3.2)" fill="#D35A0A" filter="url(#ws-mark-sh)"/></g><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" fill="url(#ws-mark-g0)"/><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" clip-path="url(#ws-mark-c0)" fill="url(#ws-mark-x0)"/></svg>
+</span>
+                    <span class="brand-name">WireStack</span>
+                </a>
+                <button class="sidebar-close" type="button" data-nav-close aria-label="Zavřít navigaci">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="sidebar-tools">
+                <div class="locale-switcher" data-locale-switcher>
+    <button class="locale-trigger" type="button" data-locale-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Switch language">
+        <svg class="locale-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        <span class="locale-current">Čeština</span>
+        <svg class="locale-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="locale-menu" data-locale-menu role="listbox" hidden>
+        <p class="locale-menu-title">Language</p>
+                    <a
+                class="locale-item"
+                href="../?lang=en"
+                role="option"
+                aria-selected="false"
+                data-locale-code="en"
+            >
+                <span class="locale-item-label">English</span>
+                            </a>
+                    <a
+                class="locale-item is-current"
+                href="../cs/?lang=cs"
+                role="option"
+                aria-selected="true"
+                data-locale-code="cs"
+            >
+                <span class="locale-item-label">Čeština</span>
+                                    <svg class="locale-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            </a>
+            </div>
+</div>
+                <div class="version-switcher" data-version-switcher>
+    <button class="version-trigger" type="button" data-version-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Switch documentation version">
+        <span class="version-current">v2.x</span>
+        <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="version-menu" data-version-menu role="listbox" hidden>
+        <p class="version-menu-title">Version</p>
+                                    <a class="version-item is-current" href="../cs/" role="option" aria-selected="true">
+                    <span class="version-item-label">v2.x</span>
+                                            <span class="version-tag is-current">Latest</span>
+                                    </a>
+                                                <a class="version-item" href="../v1/cs/" role="option" aria-selected="false">
+                    <span class="version-item-label">v1.x</span>
+                                            <span class="version-tag">LTS</span>
+                                    </a>
+                        </div>
+</div>
+            </div>
+
+            <nav class="sidebar-nav">
+            <section class="nav-section">
+            <h2>Začínáme</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="documentation/">
+                                Dokumentace Wire                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/installation/">
+                                Instalace Wire                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/getting-started/">
+                                Začínáme                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/configuration/">
+                                Konfigurace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/authorization/">
+                                Autorizace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/theming/">
+                                Vzhled a přizpůsobení                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/testing/">
+                                Testování                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/cookbook/">
+                                Kuchařka                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/error-handling/">
+                                Ošetření chyb                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/troubleshooting/">
+                                Řešení potíží                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/upgrade/">
+                                Návod k upgradu                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="start/project-map/">
+                                Mapa projektu                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Formuláře</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="forms/overview/">
+                                Wire Forms                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="forms/validation/">
+                                Validace formulářů                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="forms/reactive-fields/">
+                                Reaktivní pole                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="forms/save-lifecycle/">
+                                Životní cyklus ukládání                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="forms/custom-fields/">
+                                Rozšíření formulářů                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Pole</span>
+                                <span class="nav-group-count">35</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="forms/fields/">
+                                            Pole formulářů                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/alert/">
+                                            Alert                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/belongs-to-select/">
+                                            BelongsToSelect                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/builder/">
+                                            Builder                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/button/">
+                                            Button                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/checkbox/">
+                                            Checkbox                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/checkbox-list/">
+                                            CheckboxList                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/code-editor/">
+                                            CodeEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/color-picker/">
+                                            ColorPicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/date-range-picker/">
+                                            DateRangePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/date-time-picker/">
+                                            DateTimePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/file-upload/">
+                                            FileUpload                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/hidden/">
+                                            Hidden                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/html/">
+                                            Html                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/key-value/">
+                                            KeyValue                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/markdown-editor/">
+                                            MarkdownEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/money-input/">
+                                            MoneyInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/morph-to-select/">
+                                            MorphToSelect                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/otp-input/">
+                                            OtpInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/phone-input/">
+                                            PhoneInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/placeholder/">
+                                            Placeholder                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/radio/">
+                                            Radio                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/rating/">
+                                            Rating                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/repeater/">
+                                            Repeater                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/rich-editor/">
+                                            RichEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/select/">
+                                            Select                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/signature-pad/">
+                                            SignaturePad                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/slider/">
+                                            Slider                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/tags/">
+                                            Tags                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/textarea/">
+                                            Textarea                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/text-input/">
+                                            TextInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/time-picker/">
+                                            TimePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/tiptap-editor/">
+                                            TiptapEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/toggle/">
+                                            Toggle                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="forms/fields/view-field/">
+                                            ViewField                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Tabulka</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="table/overview/">
+                                Wire Table                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Columns</span>
+                                <span class="nav-group-count">25</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="table/columns/">
+                                            Sloupce                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/relations/">
+                                            Cesty relací a tečková notace                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/casts/">
+                                            Enum a JSON casty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/badge/">
+                                            BadgeColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/boolean/">
+                                            BooleanColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/button/">
+                                            ButtonColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/checkbox/">
+                                            CheckboxColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/color/">
+                                            ColorColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/icon/">
+                                            IconColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/image/">
+                                            ImageColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/metric/">
+                                            MetricColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/money/">
+                                            MoneyColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/phone/">
+                                            PhoneColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/poll/">
+                                            PollColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/rating/">
+                                            RatingColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/select/">
+                                            SelectColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/split/">
+                                            SplitColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/stacked/">
+                                            StackedColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/tags/">
+                                            TagsColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/text/">
+                                            TextColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/text-input/">
+                                            TextInputColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/toggle/">
+                                            ToggleColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/editing/">
+                                            Editace a filtry na úrovni sloupce                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/fill-handle/">
+                                            Fill handle (vyplňování tažením jako v Excelu)                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/columns/patterns/">
+                                            Vzory a recepty                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Filters</span>
+                                <span class="nav-group-count">12</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="table/filters/">
+                                            Filtry                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/date/">
+                                            DateFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/number-range/">
+                                            NumberRangeFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/query-builder/">
+                                            QueryBuilderFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/select/">
+                                            SelectFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/ternary/">
+                                            TernaryFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/text/">
+                                            TextFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/trashed/">
+                                            TrashedFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/relationships/">
+                                            Filtry relací a podřádků                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/column-level/">
+                                            Filtry na úrovni sloupce                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/custom/">
+                                            Vlastní třída filtru                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="table/filters/patterns/">
+                                            Vzory a recepty                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/actions/">
+                                Akce tabulky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/record-actions/">
+                                Celořádkové akce (Record Actions)                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/selection/">
+                                Výběr řádků                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/gestures/">
+                                Vrstva gest                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/inactive-records/">
+                                Neaktivní záznamy                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/exports/">
+                                Exporty tabulky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/imports/">
+                                Importy tabulky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/summaries/">
+                                Souhrny                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/grouping/">
+                                Seskupení řádků                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/sub-rows/">
+                                Podřádky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/relation-managers/">
+                                Správci relací                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/notifications/">
+                                Notifikace tabulky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/data-sources/">
+                                Zdroje dat                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="table/advanced/">
+                                Pokročilé funkce                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Core</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="core/overview/">
+                                Wire Core                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Foundation</span>
+                                <span class="nav-group-count">5</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="core/foundation/">
+                                            Foundation                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/foundation/icons/">
+                                            Ikony                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/foundation/colors/">
+                                            Barvy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/foundation/enums/">
+                                            Enumy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/foundation/blade-components/">
+                                            Blade komponenty                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Actions</span>
+                                <span class="nav-group-count">6</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="core/actions/">
+                                            Akce                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/actions/modals/">
+                                            Modaly akcí                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/actions/lifecycle/">
+                                            Životní cyklus a fronty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/actions/appearance/">
+                                            Tlačítka a vzhled                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/actions/standalone/">
+                                            Akce mimo tabulku                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/actions/workflow/">
+                                            Workflow a přechody                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="core/modals/">
+                                Modaly                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Notifikace</span>
+                                <span class="nav-group-count">5</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="core/notifications/">
+                                            Notifikace                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/notifications/toasts/">
+                                            Toasty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/notifications/persistent/">
+                                            Perzistentní notifikace                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/notifications/usage/">
+                                            Odkud je posílat                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/notifications/custom-drivers/">
+                                            Vlastní drivery                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Widgets</span>
+                                <span class="nav-group-count">7</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="core/widgets/">
+                                            Widgety                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/widgets/stats/">
+                                            Statistiky                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/widgets/charts/">
+                                            Grafy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/widgets/progress/">
+                                            ProgressWidget                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/widgets/list/">
+                                            ListWidget                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/widgets/custom/">
+                                            Tabulky a vlastní pohledy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/widgets/dashboards/">
+                                            Dashboardy                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Infolists</span>
+                                <span class="nav-group-count">3</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="core/infolists/">
+                                            Infolisty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/infolists/entries/">
+                                            Entries                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/infolists/actions/">
+                                            Akce v infolistu                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="core/record-panels/">
+                                Editovatelné panely                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Schema</span>
+                                <span class="nav-group-count">9</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="core/schema/overview/">
+                                            Schema                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/schema/layout/fieldset/">
+                                            Fieldset                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/schema/layout/flex/">
+                                            Flex                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/schema/layout/grid/">
+                                            Grid                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/schema/layout/section/">
+                                            Section                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/schema/layout/tabs/">
+                                            Tabs                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/schema/layout/wizard/">
+                                            Wizard                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/schema/callout/">
+                                            Callout                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/schema/empty-state/">
+                                            Empty State                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="core/global-search/">
+                                Globální hledání                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="core/tours/">
+                                Tour                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="core/tour-step/">
+                                TourStep                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="core/tour-welcome/">
+                                TourWelcome                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="core/audit/">
+                                Audit Log                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Plugins</span>
+                                <span class="nav-group-count">5</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="core/plugins/">
+                                            Pluginy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/plugins/registration/">
+                                            Registrace pluginů                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/plugins/hooks/">
+                                            Hooky                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/plugins/extending/">
+                                            Rozšiřování povrchů                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="core/plugins/examples/">
+                                            Příklady a testování                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Panels</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="panels/overview/">
+                                Panely                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="panels/resources/">
+                                Resources                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="panels/pages/">
+                                Stránky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="panels/navigation/">
+                                Navigace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="panels/clusters/">
+                                Clustery                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="panels/routing/">
+                                Routování                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="panels/tenancy/">
+                                Tenancy                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="panels/modules/">
+                                Moduly                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="panels/cli/">
+                                Příkazová řádka                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Admin</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="admin/overview/">
+                                Admin shell                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="admin/layout/">
+                                Layout                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="admin/sidebar/">
+                                Sidebar                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="admin/branding/">
+                                Branding a motiv                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Modules</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="modules/">
+                                Hotové moduly                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="modules/users/">
+                                Modul uživatelů                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="modules/teams-and-two-factor/">
+                                Týmy a dvoufázové ověření                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="modules/auth/">
+                                Modul přihlášení                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="modules/settings/">
+                                Modul Nastavení                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="modules/tenants/">
+                                Modul firem                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="modules/notifications/">
+                                Modul notifikací                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="modules/audit/">
+                                Modul auditu                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="modules/media/">
+                                Modul médií                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Sortable</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="sortable/overview/">
+                                Úvod                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="sortable/installation/">
+                                Instalace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="sortable/row-sorting/">
+                                Řazení řádků                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="sortable/column-sorting/">
+                                Řazení sloupců                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="sortable/board/">
+                                Tabule                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="sortable/customization/">
+                                Přizpůsobení                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="sortable/advanced/">
+                                Pokročilé použití                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="sortable/api-reference/">
+                                Reference API                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Boost</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="boost/overview/">
+                                Úvod                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="boost/installation/">
+                                Instalace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="boost/mcp-tools/">
+                                MCP Server a nástroje                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="boost/guidelines-and-skills/">
+                                Guidelines a Skills                            </a>
+                        </li>
+                                                </ul>
+        </section>
+    </nav>
+        </aside>
+
+        <div class="site-overlay" data-nav-close></div>
+
+        <main class="site-main home-main">
+            <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+            <header class="topbar">
+                <button class="nav-toggle" type="button" data-nav-toggle aria-label="Otevřít navigaci">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div class="search-shell" data-search-root>
+                    <input
+                        type="search"
+                        class="search-input"
+                        placeholder="Hledat v dokumentaci…"
+                        autocomplete="off"
+                        spellcheck="false"
+                        data-search-input
+                    >
+                    <span class="search-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
+                    <button class="search-cancel" type="button" data-search-close>Zrušit</button>
+                    <div
+                        class="search-results"
+                        data-search-results
+                        data-empty-title="Nic nenalezeno"
+                        data-empty-hint="Zadejte název balíčku, typ pole nebo část názvu API."
+                        hidden
+                    ></div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button search-trigger" type="button" data-search-open aria-label="Prohledat dokumentaci">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </button>
+                    <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Přepnout motiv">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                </div>
+            </header>
+            <div class="search-backdrop" data-search-close></div>
+
+
+            <section class="home-hero">
+                <div class="home-hero-inner">
+                    <span class="hero-badge"><span class="dot"></span> Open source · licence MIT · Laravel a Livewire 4</span>
+                    <h1>Administrace, na které vaše <span class="grad">Laravel aplikace</span> může stavět.</h1>
+                    <p class="lead">
+                        Tabulky, formuláře, resources a hotové části administrace pro Livewire. Popíšete je plynulým PHP API, vzhled dodá Tailwind a balíčky přidáváte postupně. Začněte jedinou tabulkou, nebo nastavte celý stack dvěma příkazy.                    </p>
+                                        <div class="install-snippet">
+                        <div class="install-lines" aria-label="Instalační příkazy">
+                            <code><span class="prompt" aria-hidden="true">$</span> composer require nyoncode/wire-suite</code>
+                            <code><span class="prompt" aria-hidden="true">$</span> php artisan wire:install</code>
+                        </div>
+                        <button class="install-copy" type="button" data-copy-text="composer require nyoncode/wire-suite
+php artisan wire:install" aria-label="Kopírovat kód">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Kopírovat</span>
+                        </button>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="start/installation/">Začít →</a>
+                        <a class="btn btn-ghost" href="documentation/">Procházet dokumentaci</a>
+                        <a class="btn btn-ghost btn-icon" href="https://github.com/ONyklicek/WireStack" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a>
+                    </div>
+                    <ul class="hero-meta">
+                        <li>PHP 8.2 – 8.5</li>
+                        <li>Laravel 12 &amp; 13</li>
+                        <li>Livewire 4</li>
+                        <li>Tailwind CSS</li>
+                    </ul>
+                </div>
+                <div class="hero-shot">
+                                            <figure class="browser-frame">
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>/admin</em></div>
+                            <img src="assets/previews/landing-dashboard.png" alt="Administrace WireStack: dashboard v shellu s postranním menu" loading="lazy">
+                        </figure>
+                </div>
+            </section>
+
+            <section class="home-section">
+                <div class="section-intro">
+                    <p class="eyebrow">Co s ním postavíte</p>
+                    <h2>Každá obrazovka níže je skutečná. A kód vedle ní také.</h2>
+                    <p>Každý snímek pochází z běžící aplikace a každá ukázka je kód, který ho vykresluje. Přesně tohle budete psát.</p>
+                </div>
+
+                                    <article class="feature-row">
+                        <div class="feature-row-copy">
+                            <p class="eyebrow">Resources</p>
+                            <h3>Jedna třída na entitu. Čtyři obrazovky i jejich routy.</h3>
+                            <p class="feature-row-lead">Resource určuje model, stránky, které ho vykreslují, a tabulku, formulář i detail, které zobrazuje. Seznam, vytvoření, úprava i detail, jejich URL adresy a položka v menu vzniknou z této jediné třídy.</p>
+                            <ul class="feature-points">
+                                                                    <li>Záložky nad seznamem zužují dotaz a ukazují počet záznamů v každé z nich.</li>
+                                                                    <li>Změny stavu jsou akce řízené workflow, takže u každého řádku se nabídnou jen povolené další stavy.</li>
+                                                                    <li>Oprávnění u stránky se stane middlewarem routy a ověří ho Gate z Laravelu.</li>
+                                                                    <li>php artisan make:wire-resource za vás vygeneruje resource i jeho stránky.</li>
+                                                            </ul>
+                            <div class="feature-uses">
+                                <span>Budete používat</span>
+                                                                    <code>DescribesResource</code>
+                                                                    <code>ListPage</code>
+                                                                    <code>RoutePage</code>
+                                                                    <code>ListTab</code>
+                                                                    <code>TransitionAction</code>
+                                                                    <code>make:wire-resource</code>
+                                                            </div>
+                            <a class="feature-link" href="panels/resources/">Přečíst návod →</a>
+                        </div>
+                        <div class="feature-code">
+                            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><em>InvoiceResource.php</em></div>
+                            <pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #e1e4e8;">final class InvoiceResource implements</span></div><div class='line'><span style="color: #e1e4e8;">    DescribesResource, ProvidesPages, ProvidesResourceTable</span></div><div class='line'><span style="color: #e1e4e8;">{</span></div><div class='line'><span style="color: #e1e4e8;">    use DescribesRecords;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #e1e4e8;">    public static function pages(): array</span></div><div class='line'><span style="color: #e1e4e8;">    {</span></div><div class='line'><span style="color: #e1e4e8;">        return [</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;index&#39; =&gt; ListInvoices::class,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;create&#39; =&gt; CreateInvoice::class,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;view&#39; =&gt; ViewInvoice::class,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;edit&#39; =&gt; RoutePage::make(EditInvoice::class)</span></div><div class='line'><span style="color: #e1e4e8;">                -&gt;permission(&#39;invoices.update&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        ];</span></div><div class='line'><span style="color: #e1e4e8;">    }</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #e1e4e8;">    public function table(Table $table): Table</span></div><div class='line'><span style="color: #e1e4e8;">    {</span></div><div class='line'><span style="color: #e1e4e8;">        return $table</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;columns([</span></div><div class='line'><span style="color: #e1e4e8;">                TextColumn::make(&#39;number&#39;)-&gt;searchable()-&gt;sortable(),</span></div><div class='line'><span style="color: #e1e4e8;">                TextColumn::make(&#39;customer&#39;)-&gt;searchable(),</span></div><div class='line'><span style="color: #e1e4e8;">                BadgeColumn::make(&#39;status&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">                TextColumn::make(&#39;issued_at&#39;)-&gt;dateTime(&#39;d.m.Y&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">            ])</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;actions([</span></div><div class='line'><span style="color: #e1e4e8;">                TransitionAction::to(InvoiceStatus::Paid)</span></div><div class='line'><span style="color: #e1e4e8;">                    -&gt;workflow(self::workflow()),</span></div><div class='line'><span style="color: #e1e4e8;">                TransitionAction::to(InvoiceStatus::Overdue)</span></div><div class='line'><span style="color: #e1e4e8;">                    -&gt;workflow(self::workflow()),</span></div><div class='line'><span style="color: #e1e4e8;">            ]);</span></div><div class='line'><span style="color: #e1e4e8;">    }</span></div><div class='line'><span style="color: #e1e4e8;">}</span></div></code></pre>
+                        </div>
+                        <div class="feature-row-shot">
+                                                    <figure class="browser-frame">
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>/admin/invoices</em></div>
+                            <img src="assets/previews/landing-invoices.png" alt="Seznam faktur se záložkami, vyhledáváním a akcemi workflow" loading="lazy">
+                        </figure>
+                        </div>
+                    </article>
+                                    <article class="feature-row is-flipped">
+                        <div class="feature-row-copy">
+                            <p class="eyebrow">Formuláře</p>
+                            <h3>Formuláře popíšete, nesestavujete je.</h3>
+                            <p class="feature-row-lead">Stejné schéma obslouží vytvoření i úpravu: popisky, validace, výchozí hodnoty i ukládání vycházejí z polí. Balíček obsahuje přes třicet typů polí, od textového vstupu po editor napojený na knihovnu médií.</p>
+                            <ul class="feature-points">
+                                                                    <li>Validační pravidla Laravelu běží na serveru a chyby se zobrazí u každého pole.</li>
+                                                                    <li>Opakovatelné položky, skládání z bloků, záložky i vícekrokové průvodce ze stejného schématu.</li>
+                                                                    <li>Reaktivní pole, která se během psaní navzájem zobrazují, skrývají nebo vyplňují.</li>
+                                                                    <li>Upozornění před opuštěním stránky s neuloženými změnami.</li>
+                                                            </ul>
+                            <div class="feature-uses">
+                                <span>Budete používat</span>
+                                                                    <code>Form</code>
+                                                                    <code>TextInput</code>
+                                                                    <code>Select</code>
+                                                                    <code>DateTimePicker</code>
+                                                                    <code>MediaField</code>
+                                                                    <code>TiptapEditor</code>
+                                                                    <code>Repeater</code>
+                                                                    <code>Wizard</code>
+                                                            </div>
+                            <a class="feature-link" href="forms/overview/">Přečíst návod →</a>
+                        </div>
+                        <div class="feature-code">
+                            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><em>InvoiceResource.php</em></div>
+                            <pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #e1e4e8;">public function form(Form $form): Form</span></div><div class='line'><span style="color: #e1e4e8;">{</span></div><div class='line'><span style="color: #e1e4e8;">    return $form-&gt;schema([</span></div><div class='line'><span style="color: #e1e4e8;">        TextInput::make(&#39;number&#39;)-&gt;required(),</span></div><div class='line'><span style="color: #e1e4e8;">        TextInput::make(&#39;customer&#39;)-&gt;required(),</span></div><div class='line'><span style="color: #e1e4e8;">        Select::make(&#39;status&#39;)-&gt;options([</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;draft&#39; =&gt; &#39;Draft&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;sent&#39; =&gt; &#39;Sent&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;paid&#39; =&gt; &#39;Paid&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;overdue&#39; =&gt; &#39;Overdue&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">        ])-&gt;required()-&gt;default(&#39;draft&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        DateTimePicker::make(&#39;issued_at&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        MediaField::make(&#39;attachments&#39;)-&gt;multiple(),</span></div><div class='line'><span style="color: #e1e4e8;">        TiptapEditor::make(&#39;notes&#39;)-&gt;withImages(),</span></div><div class='line'><span style="color: #e1e4e8;">    ]);</span></div><div class='line'><span style="color: #e1e4e8;">}</span></div></code></pre>
+                        </div>
+                        <div class="feature-row-shot">
+                                                    <figure class="browser-frame">
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>/admin/invoices/create</em></div>
+                            <img src="assets/previews/landing-invoice-form.png" alt="Formulář nové faktury s výběrem, kalendářem, polem pro média a editorem textu" loading="lazy">
+                        </figure>
+                        </div>
+                    </article>
+                                    <article class="feature-row">
+                        <div class="feature-row-copy">
+                            <p class="eyebrow">Detail záznamu</p>
+                            <h3>Detail záznamu a pod ním související záznamy.</h3>
+                            <p class="feature-row-lead">Detail zobrazí záznam pomocí infolistu a pod ním vypíše jeho relace jako plnohodnotné tabulky s vyhledáváním, stránkováním a vlastními akcemi. Vedle je záložka s historií.</p>
+                            <ul class="feature-points">
+                                                                    <li>Položky pro text, odznaky, ikony, barvy, dvojice klíč–hodnota i opakované hodnoty.</li>
+                                                                    <li>Relation manager je běžná tabulka omezená na nadřazený záznam.</li>
+                                                                    <li>Akce vedle nadpisu, třeba odeslání upomínky.</li>
+                                                            </ul>
+                            <div class="feature-uses">
+                                <span>Budete používat</span>
+                                                                    <code>ViewPage</code>
+                                                                    <code>Infolist</code>
+                                                                    <code>TextEntry</code>
+                                                                    <code>RelationManager</code>
+                                                            </div>
+                            <a class="feature-link" href="panels/pages/">Přečíst návod →</a>
+                        </div>
+                        <div class="feature-code">
+                            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><em>InvoiceResource.php</em></div>
+                            <pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #e1e4e8;">public function infolist(Infolist $infolist): Infolist</span></div><div class='line'><span style="color: #e1e4e8;">{</span></div><div class='line'><span style="color: #e1e4e8;">    return $infolist-&gt;schema([</span></div><div class='line'><span style="color: #e1e4e8;">        TextEntry::make(&#39;number&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        TextEntry::make(&#39;customer&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        TextEntry::make(&#39;status&#39;)-&gt;badge(),</span></div><div class='line'><span style="color: #e1e4e8;">        TextEntry::make(&#39;issued_at&#39;)-&gt;dateTime(&#39;d.m.Y&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">    ]);</span></div><div class='line'><span style="color: #e1e4e8;">}</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #e1e4e8;">public function relationManagers(): array</span></div><div class='line'><span style="color: #e1e4e8;">{</span></div><div class='line'><span style="color: #e1e4e8;">    return [InvoiceItemsRelationManager::class];</span></div><div class='line'><span style="color: #e1e4e8;">}</span></div></code></pre>
+                        </div>
+                        <div class="feature-row-shot">
+                                                    <figure class="browser-frame">
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>/admin/invoices/1</em></div>
+                            <img src="assets/previews/landing-invoice-view.png" alt="Detail faktury a pod ním její položky" loading="lazy">
+                        </figure>
+                        </div>
+                    </article>
+                                    <article class="feature-row is-flipped">
+                        <div class="feature-row-copy">
+                            <p class="eyebrow">Gesta v tabulce</p>
+                            <h3>Tabulky, které se chovají jako desktopová aplikace.</h3>
+                            <p class="feature-row-lead">Jeden přepínač zapne ovládání klávesnicí, výběr rozsahu, označení tahem přes zaškrtávací pole, kontextové menu na každém řádku a nápovědu se zkratkami pod klávesou ?. Hromadné akce pak pracují s tím, co gesta vybrala.</p>
+                            <ul class="feature-points">
+                                                                    <li>Šipky přesouvají mezi řádky, se Shiftem rozšiřují výběr.</li>
+                                                                    <li>Vyplňovací úchyt jako v tabulkovém editoru zkopíruje hodnotu do dalších buněk.</li>
+                                                                    <li>Každé gesto lze vypnout samostatně.</li>
+                                                            </ul>
+                            <div class="feature-uses">
+                                <span>Budete používat</span>
+                                                                    <code>-&gt;gestures()</code>
+                                                                    <code>BulkAction</code>
+                                                                    <code>DeleteBulkAction</code>
+                                                                    <code>BadgeColumn</code>
+                                                            </div>
+                            <a class="feature-link" href="table/gestures/">Přečíst návod →</a>
+                        </div>
+                        <div class="feature-code">
+                            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><em>OrdersTable.php</em></div>
+                            <pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #e1e4e8;">return $table</span></div><div class='line'><span style="color: #e1e4e8;">    -&gt;gestures()</span></div><div class='line'><span style="color: #e1e4e8;">    -&gt;columns([</span></div><div class='line'><span style="color: #e1e4e8;">        TextColumn::make(&#39;name&#39;)-&gt;searchable()-&gt;sortable(),</span></div><div class='line'><span style="color: #e1e4e8;">        BadgeColumn::make(&#39;status&#39;)-&gt;colors([</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;active&#39; =&gt; &#39;success&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;paused&#39; =&gt; &#39;warning&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;archived&#39; =&gt; &#39;gray&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">        ]),</span></div><div class='line'><span style="color: #e1e4e8;">        TextColumn::make(&#39;amount&#39;)-&gt;sortable(),</span></div><div class='line'><span style="color: #e1e4e8;">    ])</span></div><div class='line'><span style="color: #e1e4e8;">    -&gt;selectable()</span></div><div class='line'><span style="color: #e1e4e8;">    -&gt;bulkActions([</span></div><div class='line'><span style="color: #e1e4e8;">        BulkAction::make(&#39;activate&#39;)-&gt;icon(&#39;check&#39;)-&gt;color(&#39;success&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        BulkAction::make(&#39;archive&#39;)</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;icon(&#39;outline:archive-box&#39;)</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;color(&#39;warning&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        DeleteBulkAction::make(),</span></div><div class='line'><span style="color: #e1e4e8;">    ]);</span></div></code></pre>
+                        </div>
+                        <div class="feature-row-shot">
+                                                    <figure class="browser-frame">
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/previews/landing-gestures.png" alt="Tabulka s rozsahem vybraným klávesnicí, panelem hromadných akcí a otevřeným menu řádku" loading="lazy">
+                        </figure>
+                        </div>
+                    </article>
+                                    <article class="feature-row">
+                        <div class="feature-row-copy">
+                            <p class="eyebrow">Úpravy v buňce</p>
+                            <h3>Upravujte přímo v buňce. Uzavřené zamkněte.</h3>
+                            <p class="feature-row-lead">Textové, výběrové i přepínací sloupce ukládají přímo z tabulky. Zrušený, stornovaný nebo archivovaný záznam v seznamu zůstane, ale nejde měnit. Zápis odmítne server, nejen rozhraní.</p>
+                            <ul class="feature-points">
+                                                                    <li>Zamčené buňky i oprávnění sloupců se znovu ověří na serveru, takže podvržený požadavek do nich nezapíše.</li>
+                                                                    <li>Neaktivní řádek může dál nabízet akci, která ho obnoví.</li>
+                                                                    <li>S -&gt;stackedOnMobile() se řádky na telefonu zobrazí jako karty a nemusí se posouvat do strany.</li>
+                                                            </ul>
+                            <div class="feature-uses">
+                                <span>Budete používat</span>
+                                                                    <code>TextInputColumn</code>
+                                                                    <code>SelectColumn</code>
+                                                                    <code>ToggleColumn</code>
+                                                                    <code>-&gt;rowInactive()</code>
+                                                            </div>
+                            <a class="feature-link" href="table/inactive-records/">Přečíst návod →</a>
+                        </div>
+                        <div class="feature-code">
+                            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><em>UsersTable.php</em></div>
+                            <pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #e1e4e8;">return $table</span></div><div class='line'><span style="color: #e1e4e8;">    -&gt;columns([</span></div><div class='line'><span style="color: #e1e4e8;">        TextColumn::make(&#39;name&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        TextInputColumn::make(&#39;email&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">        SelectColumn::make(&#39;role&#39;)-&gt;options([</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;admin&#39; =&gt; &#39;Administrator&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;editor&#39; =&gt; &#39;Editor&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">            &#39;viewer&#39; =&gt; &#39;Viewer&#39;,</span></div><div class='line'><span style="color: #e1e4e8;">        ]),</span></div><div class='line'><span style="color: #e1e4e8;">        ToggleColumn::make(&#39;is_active&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">    ])</span></div><div class='line'><span style="color: #e1e4e8;">    -&gt;rowInactive(</span></div><div class='line'><span style="color: #e1e4e8;">        fn (User $record) =&gt; ! $record-&gt;is_active,</span></div><div class='line'><span style="color: #e1e4e8;">        fn (InactiveRow $row) =&gt; $row</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;strikethrough()</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;color(&#39;danger&#39;)</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;selectable(false),</span></div><div class='line'><span style="color: #e1e4e8;">    );</span></div></code></pre>
+                        </div>
+                        <div class="feature-row-shot">
+                                                    <figure class="browser-frame">
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/previews/landing-inline-edit.png" alt="Tabulka uživatelů s upravitelnými buňkami a přeškrtnutým neaktivním řádkem" loading="lazy">
+                        </figure>
+                        </div>
+                    </article>
+                                    <article class="feature-row is-flipped">
+                        <div class="feature-row-copy">
+                            <p class="eyebrow">Dashboardy</p>
+                            <h3>Dashboardy, které si uživatelé uspořádají sami.</h3>
+                            <p class="feature-row-lead">Statistiky s minigrafy, sloupcové grafy i grafy Chart.js, seznamy a ukazatele průběhu v mřížce. Po zapnutí úprav si každý může widgety přesouvat, měnit jejich velikost, skrývat je a rozložení si uložit.</p>
+                            <ul class="feature-points">
+                                                                    <li>Dashboard je třída s vlastní routou i položkou v menu.</li>
+                                                                    <li>Každý si může uložit více rozložení a přepínat je v záhlaví stránky.</li>
+                                                            </ul>
+                            <div class="feature-uses">
+                                <span>Budete používat</span>
+                                                                    <code>Dashboard</code>
+                                                                    <code>StatsOverviewWidget</code>
+                                                                    <code>Stat</code>
+                                                                    <code>BarChartWidget</code>
+                                                                    <code>ListWidget</code>
+                                                                    <code>ProgressWidget</code>
+                                                            </div>
+                            <a class="feature-link" href="core/widgets/dashboards/">Přečíst návod →</a>
+                        </div>
+                        <div class="feature-code">
+                            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><em>OverviewDashboard.php</em></div>
+                            <pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #e1e4e8;">StatsOverviewWidget::make()</span></div><div class='line'><span style="color: #e1e4e8;">    -&gt;columnSpanFull()</span></div><div class='line'><span style="color: #e1e4e8;">    -&gt;stats([</span></div><div class='line'><span style="color: #e1e4e8;">        Stat::make(&#39;Invoiced · 30 days&#39;, $this-&gt;money($current))</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;description(&#39;+2 % vs previous 30 days&#39;)</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;descriptionIcon(&#39;arrow-trending-up&#39;)</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;color(&#39;success&#39;)</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;chart($this-&gt;weekly($invoices)),</span></div><div class='line'><span style="color: #e1e4e8;">        Stat::make(&#39;Overdue&#39;, (string) $overdue-&gt;count())</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;descriptionIcon(&#39;exclamation-triangle&#39;)</span></div><div class='line'><span style="color: #e1e4e8;">            -&gt;color(&#39;danger&#39;),</span></div><div class='line'><span style="color: #e1e4e8;">    ]);</span></div></code></pre>
+                        </div>
+                        <div class="feature-row-shot">
+                                                    <figure class="browser-frame">
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/previews/widgets-overview.png" alt="Dashboard se statistikami, minigrafy a widgetem s grafem" loading="lazy">
+                        </figure>
+                        </div>
+                    </article>
+                                    <article class="feature-row">
+                        <div class="feature-row-copy">
+                            <p class="eyebrow">Vzhled</p>
+                            <h3>Tmavý režim v ceně. Vlastní vzhled bez kopírování šablon.</h3>
+                            <p class="feature-row-lead">Administrace se řídí motivem systému a každý si může přepnout světlý, tmavý nebo systémový režim. Barvy, zaoblení i písma jsou tokeny a prvky mají stabilní háčky data-wire, takže většina úprav vzhledu je pár řádků CSS.</p>
+                            <ul class="feature-points">
+                                                                    <li>Deset úrovní přizpůsobení, od jednoho tokenu po publikovanou šablonu.</li>
+                                                                    <li>U každé úrovně víte, co vás bude stát při aktualizaci.</li>
+                                                            </ul>
+                            <div class="feature-uses">
+                                <span>Budete používat</span>
+                                                                    <code>data-wire hooks</code>
+                                                                    <code>design tokens</code>
+                                                                    <code>theme scoped to the admin</code>
+                                                            </div>
+                            <a class="feature-link" href="start/theming/">Přečíst návod →</a>
+                        </div>
+                        <div class="feature-code">
+                            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><em>admin.css</em></div>
+                            <pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #e1e4e8;">/* resources/css/admin.css */</span></div><div class='line'><span style="color: #e1e4e8;">[data-wire=&quot;admin-sidebar&quot;] {</span></div><div class='line'><span style="color: #e1e4e8;">    @apply bg-gray-50 dark:bg-gray-950;</span></div><div class='line'><span style="color: #e1e4e8;">}</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #e1e4e8;">[data-wire=&quot;admin-avatar&quot;] {</span></div><div class='line'><span style="color: #e1e4e8;">    border-radius: 0;</span></div><div class='line'><span style="color: #e1e4e8;">}</span></div></code></pre>
+                        </div>
+                        <div class="feature-row-shot">
+                                                    <figure class="browser-frame">
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>/admin</em></div>
+                            <img src="assets/previews/landing-dashboard-dark.png" alt="Stejný dashboard v tmavém režimu" loading="lazy">
+                        </figure>
+                        </div>
+                    </article>
+                            </section>
+
+            <section class="home-section">
+                <div class="section-intro">
+                    <p class="eyebrow">Hotové části</p>
+                    <h2>Obrazovky, které potřebuje každá administrace, už máte.</h2>
+                    <p>Sedm částí přichází jako samostatné Composer balíčky postavené ze stejných tabulek a formulářů, které používáte vy. Nainstalujte jen ty, které potřebujete; každou lze zase odebrat.</p>
+                </div>
+
+                <div class="module-grid">
+                                            <a class="module-card" href="modules/auth/">
+                            <div class="module-card-image">
+                                <img src="assets/previews/auth-login.png" alt="Přihlášení" loading="lazy">
+                            </div>
+                            <div class="module-card-copy">
+                                <strong>Přihlášení</strong>
+                                <code>wire-module-auth</code>
+                                <p>Přihlášení, registrace, obnova hesla, ověření e-mailu a dvoufázové ověření nad Laravel Fortify, včetně passkeys a jednorázových kódů.</p>
+                            </div>
+                        </a>
+                                            <a class="module-card" href="modules/users/">
+                            <div class="module-card-image">
+                                <img src="assets/previews/landing-roles.png" alt="Uživatelé a role" loading="lazy">
+                            </div>
+                            <div class="module-card-copy">
+                                <strong>Uživatelé a role</strong>
+                                <code>wire-module-users</code>
+                                <p>Správa uživatelů, role s jejich oprávněními a vlastní profil přihlášeného uživatele.</p>
+                            </div>
+                        </a>
+                                            <a class="module-card" href="modules/teams-and-two-factor/">
+                            <div class="module-card-image">
+                                <img src="assets/previews/landing-profile.png" alt="Profil a zabezpečení" loading="lazy">
+                            </div>
+                            <div class="module-card-copy">
+                                <strong>Profil a zabezpečení</strong>
+                                <code>wire-module-users</code>
+                                <p>Jméno, fotka a heslo, dvoufázové ověření, passkeys a relace v prohlížečích. Každá karta se zapne, jakmile ji aplikace podporuje.</p>
+                            </div>
+                        </a>
+                                            <a class="module-card" href="modules/tenants/">
+                            <div class="module-card-image">
+                                <img src="assets/previews/landing-tenants.png" alt="Tenanti" loading="lazy">
+                            </div>
+                            <div class="module-card-copy">
+                                <strong>Tenanti</strong>
+                                <code>wire-module-tenants</code>
+                                <p>Firmy nad tenant zónami: registrace, profil, pozvánky a správa členů.</p>
+                            </div>
+                        </a>
+                                            <a class="module-card" href="modules/audit/">
+                            <div class="module-card-image">
+                                <img src="assets/previews/landing-audit.png" alt="Audit" loading="lazy">
+                            </div>
+                            <div class="module-card-copy">
+                                <strong>Audit</strong>
+                                <code>wire-module-audit</code>
+                                <p>Kdo a kdy změnil který záznam a jak vypadalo každé pole před změnou a po ní.</p>
+                            </div>
+                        </a>
+                                            <a class="module-card" href="modules/notifications/">
+                            <div class="module-card-image">
+                                <img src="assets/previews/landing-notifications.png" alt="Notifikace" loading="lazy">
+                            </div>
+                            <div class="module-card-copy">
+                                <strong>Notifikace</strong>
+                                <code>wire-module-notifications</code>
+                                <p>Historie notifikací ze zvonečku: nepřečtené, přečtené a akce u každé zprávy.</p>
+                            </div>
+                        </a>
+                                            <a class="module-card" href="modules/settings/">
+                            <div class="module-card-image">
+                                <img src="assets/previews/landing-settings.png" alt="Nastavení" loading="lazy">
+                            </div>
+                            <div class="module-card-copy">
+                                <strong>Nastavení</strong>
+                                <code>wire-module-settings</code>
+                                <p>Typované nastavení aplikace s úložištěm, cache a obrazovkou pro úpravy.</p>
+                            </div>
+                        </a>
+                                            <a class="module-card" href="modules/media/">
+                            <div class="module-card-image">
+                                <img src="assets/previews/landing-media.png" alt="Média" loading="lazy">
+                            </div>
+                            <div class="module-card-copy">
+                                <strong>Média</strong>
+                                <code>wire-module-media</code>
+                                <p>Knihovna médií se složkami, nahráváním a náhledy a k tomu pole, které z ní vybírá.</p>
+                            </div>
+                        </a>
+                                    </div>
+            </section>
+
+            <section class="home-section">
+                <div class="section-intro">
+                    <p class="eyebrow">Stack</p>
+                    <h2>Šest vrstev. Vezměte si jen to, co potřebujete.</h2>
+                    <p>Každý balíček staví na tom pod ním a instaluje se samostatně. Závislosti vedou jen dolů, takže nižší vrstva nikdy nestáhne vyšší.</p>
+                </div>
+
+                <ol class="layer-chain" aria-label="Vrstvy balíčků od základu nahoru">
+                                            <li><code>wire-core</code></li>
+                                            <li><code>wire-forms</code></li>
+                                            <li><code>wire-table</code></li>
+                                            <li><code>wire-sortable</code></li>
+                                            <li><code>wire-panels</code></li>
+                                            <li><code>wire-admin</code></li>
+                                    </ol>
+
+                <div class="feature-grid">
+                                            <article class="feature-card">
+                            <a href="forms/overview/">
+                                <div class="feature-image">
+                                    <img src="assets/previews/forms-overview.png" alt="Wire Forms preview" loading="lazy">
+                                </div>
+                                <div class="feature-copy">
+                                    <h3>Wire Forms <span class="arrow">→</span></h3>
+                                    <p>Formuláře s validací, flexibilním rozvržením a vnořenými opakovatelnými položkami.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="feature-card">
+                            <a href="table/overview/">
+                                <div class="feature-image">
+                                    <img src="assets/previews/table-overview.png" alt="Wire Table preview" loading="lazy">
+                                </div>
+                                <div class="feature-copy">
+                                    <h3>Wire Table <span class="arrow">→</span></h3>
+                                    <p>Datové tabulky s vyhledáváním, filtry, akcemi, exporty a rozvržením pro různé velikosti obrazovky.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="feature-card">
+                            <a href="sortable/overview/">
+                                <div class="feature-image">
+                                    <img src="assets/previews/sortable-overview.png" alt="Wire Sortable preview" loading="lazy">
+                                </div>
+                                <div class="feature-copy">
+                                    <h3>Wire Sortable <span class="arrow">→</span></h3>
+                                    <p>Měňte pořadí řádků i sloupců přetažením přímo v tabulce.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="feature-card">
+                            <a href="core/foundation/">
+                                <div class="feature-image">
+                                    <img src="assets/previews/core-overview.png" alt="Wire Core preview" loading="lazy">
+                                </div>
+                                <div class="feature-copy">
+                                    <h3>Wire Core <span class="arrow">→</span></h3>
+                                    <p>Sdílené akce, widgety, modální okna, notifikace a rozšíření pro celou aplikaci.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="feature-card">
+                            <a href="panels/overview/">
+                                <div class="feature-image">
+                                    <img src="assets/previews/infolists-overview.png" alt="Wire Panels preview" loading="lazy">
+                                </div>
+                                <div class="feature-copy">
+                                    <h3>Wire Panels <span class="arrow">→</span></h3>
+                                    <p>Entita popsaná jednou: její stránky, místo v menu i URL adresy.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="feature-card">
+                            <a href="admin/overview/">
+                                <div class="feature-image">
+                                    <img src="assets/previews/core-preview.png" alt="Wire Admin preview" loading="lazy">
+                                </div>
+                                <div class="feature-copy">
+                                    <h3>Wire Admin <span class="arrow">→</span></h3>
+                                    <p>Volitelný shell: layout a postranní menu nad vším, co je zaregistrované.</p>
+                                </div>
+                            </a>
+                        </article>
+                                    </div>
+            </section>
+
+            <section class="home-section">
+                <div class="section-intro">
+                    <p class="eyebrow">Další komponenty</p>
+                    <h2>Nejsou to makety — ukazují skutečné rozhraní.</h2>
+                    <p>Podřádky, souhrny, opakovatelné položky, widgety a notifikace. Každá komponenta má v dokumentaci vlastní stránku s kompletním API.</p>
+                </div>
+
+                <div class="preview-grid preview-grid-3">
+                                            <article class="preview-card">
+                            <a href="table/selection/">
+                                <figure class="preview-card-image">
+                                    <img src="assets/previews/table-selection.png" alt="Table Selection preview" loading="lazy">
+                                </figure>
+                                <div class="preview-card-copy">
+                                    <strong>Table Selection</strong>
+                                    <p>Vybrané řádky a panel připravený pro hromadnou akci.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="preview-card">
+                            <a href="table/sub-rows/">
+                                <figure class="preview-card-image">
+                                    <img src="assets/previews/table-subrows.png" alt="Sub-rows preview" loading="lazy">
+                                </figure>
+                                <div class="preview-card-copy">
+                                    <strong>Podřádky</strong>
+                                    <p>Rozbalené položky faktury s řaditelnými záhlavími, řádkovými akcemi a mezisoučtem.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="preview-card">
+                            <a href="table/summaries/">
+                                <figure class="preview-card-image">
+                                    <img src="assets/previews/table-summary.png" alt="Summary Footer preview" loading="lazy">
+                                </figure>
+                                <div class="preview-card-copy">
+                                    <strong>Souhrnná patička</strong>
+                                    <p>Souhrny u jednotlivých řádků, součet a průměr v patičce a přepínač mezi stránkou a všemi záznamy.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="preview-card">
+                            <a href="forms/fields/repeater/">
+                                <figure class="preview-card-image">
+                                    <img src="assets/previews/forms-repeater.png" alt="Forms Repeater preview" loading="lazy">
+                                </figure>
+                                <div class="preview-card-copy">
+                                    <strong>Repeater formulářů</strong>
+                                    <p>Vnořený seznam s akcemi pro jednotlivé položky.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="preview-card">
+                            <a href="core/widgets/">
+                                <figure class="preview-card-image">
+                                    <img src="assets/previews/widgets-overview.png" alt="Widget Dashboard preview" loading="lazy">
+                                </figure>
+                                <div class="preview-card-copy">
+                                    <strong>Dashboard widgetů</strong>
+                                    <p>Přehled statistik s minigrafy a grafem Chart.js v mřížce.</p>
+                                </div>
+                            </a>
+                        </article>
+                                            <article class="preview-card">
+                            <a href="core/notifications/">
+                                <figure class="preview-card-image">
+                                    <img src="assets/previews/core-toasts.png" alt="Toast Notifications preview" loading="lazy">
+                                </figure>
+                                <div class="preview-card-copy">
+                                    <strong>Toast notifikace</strong>
+                                    <p>Odpočítávání s pauzou při najetí kurzorem, tlačítka akcí, sbalitelný seznam notifikací a limit počtu viditelných zpráv.</p>
+                                </div>
+                            </a>
+                        </article>
+                                    </div>
+            </section>
+
+            <section class="home-section">
+                <div class="quality">
+                    <div class="quality-intro">
+                        <p class="eyebrow">Postaveno, abyste se na to mohli spolehnout</p>
+                        <h2>Každá změna projde stejnými kontrolami.</h2>
+                        <p>Administraci nikdo nechce neustále hlídat. Tyto kontroly běží v CI dřív, než cokoli vyjde.</p>
+                        <p class="quality-boost">
+                            Pracujete s AI agentem? Wire Boost dá Claude Code, Cursoru, Copilotu a dalším MCP server a pravidla pro tento stack, takže čtou vaše skutečné tabulky a formuláře místo hádání.                            <a href="boost/overview/">Wire Boost →</a>
+                        </p>
+                    </div>
+                    <ul class="gate-list">
+                                                    <li>Testy v Pestu pro každý balíček, PHPStan a Pint u každého pull requestu.</li>
+                                                    <li>Testováno na PHP 8.2 až 8.5 s Laravelem 12 i 13.</li>
+                                                    <li>Kontrola čisté instalace: nová Laravel aplikace, wire:install, přihlášení a otevření každé stránky.</li>
+                                                    <li>Testy v prohlížeči, které ověřují chování Alpine a Livewire ve skutečném Chromu.</li>
+                                                    <li>Kontrola pokrytí: každý změněný řádek musí pokrývat test.</li>
+                                                    <li>Dokumentace, jejíž ukázky kódu se ověřují proti skutečným třídám.</li>
+                                            </ul>
+                </div>
+            </section>
+
+            <section class="home-section">
+                <div class="cta-band">
+                    <h2>Dva příkazy a administrace běží.</h2>
+                    <p>Nainstalujte suite do nové Laravel aplikace, vyberte části, které chcete, a přihlaste se.</p>
+                                        <div class="install-snippet">
+                        <div class="install-lines" aria-label="Instalační příkazy">
+                            <code><span class="prompt" aria-hidden="true">$</span> composer require nyoncode/wire-suite</code>
+                            <code><span class="prompt" aria-hidden="true">$</span> php artisan wire:install</code>
+                        </div>
+                        <button class="install-copy" type="button" data-copy-text="composer require nyoncode/wire-suite
+php artisan wire:install" aria-label="Kopírovat kód">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Kopírovat</span>
+                        </button>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="start/installation/">Návod k instalaci →</a>
+                        <a class="btn btn-ghost" href="start/getting-started/">Přidat do existující aplikace</a>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="site-footer">
+                <div class="site-footer-inner">
+                    <span>© 2026 WireStack · Open source pod licencí MIT.</span>
+                    <a href="https://github.com/ONyklicek/WireStack" rel="noopener">GitHub</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
