@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="cs" data-search-index="../../../search-index.json">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HtmlPolicy | WireStack Docs</title>
+    <meta name="description" content="Co si bohatý obsah smí ponechat — elementy, atributy, styly, třídy a schémata URL — a jak podle toho na serveru sanitizuje každý editor i každý zobrazovací povrch.">
+    <link rel="canonical" href="https://wirestack.nyoncode.cz/cs/core/foundation/html-policy/">
+    <link rel="alternate" hreflang="en" href="https://wirestack.nyoncode.cz/core/foundation/html-policy/">
+    <link rel="alternate" hreflang="cs" href="https://wirestack.nyoncode.cz/cs/core/foundation/html-policy/">
+    <link rel="alternate" hreflang="x-default" href="https://wirestack.nyoncode.cz/core/foundation/html-policy/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WireStack Docs">
+    <meta property="og:locale" content="cs">
+    <meta property="og:title" content="HtmlPolicy | WireStack Docs">
+    <meta property="og:description" content="Co si bohatý obsah smí ponechat — elementy, atributy, styly, třídy a schémata URL — a jak podle toho na serveru sanitizuje každý editor i každý zobrazovací povrch.">
+    <meta property="og:url" content="https://wirestack.nyoncode.cz/cs/core/foundation/html-policy/">
+    <meta property="og:image" content="https://wirestack.nyoncode.cz/cs/assets/brand/github/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wirestack.nyoncode.cz/cs/assets/brand/github/social-preview.png">
+    <meta name="twitter:title" content="HtmlPolicy | WireStack Docs">
+    <meta name="twitter:description" content="Co si bohatý obsah smí ponechat — elementy, atributy, styly, třídy a schémata URL — a jak podle toho na serveru sanitizuje každý editor i každý zobrazovací povrch.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../../assets/brand/favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="../../../assets/site.css">
+    <script>
+        // Remember the locale the visitor is actually reading — explicit
+        // navigation always wins and refreshes the stored preference.
+        (function () {
+            try {
+                var s = {"storageKey":"wire-docs-locale","maxAgeDays":90,"current":"cs","default":"en","paths":{"en":"","cs":"cs"}};
+                if (s.storageKey) {
+                    localStorage.setItem(s.storageKey, JSON.stringify({ code: s.current, ts: Date.now() }));
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('wire-docs-theme');
+                var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <script>
+        // Opt into entrance/scroll motion unless the visitor prefers less of it.
+        try {
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('has-motion');
+            }
+        } catch (e) {}
+    </script>
+    <script defer src="../../../assets/gsap.min.js"></script>
+    <script defer src="../../../assets/scrolltrigger.min.js"></script>
+    <script defer src="../../../assets/site.js"></script>
+</head>
+<body
+    class="docs-body"
+    data-copy-label="Kopírovat"
+    data-copied-label="Zkopírováno"
+    data-copy-aria-label="Kopírovat kód"
+>
+    <div class="site-shell">
+        <aside class="site-sidebar" data-sidebar>
+            <div class="sidebar-header">
+                <a class="brand-link" href="../../../">
+                    <span class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><defs><linearGradient id="ws-mark-g0" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><linearGradient id="ws-mark-g1" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#EDAD20"/><stop offset="0.1" stop-color="#ECA61B"/><stop offset="0.2" stop-color="#ECA016"/><stop offset="0.3" stop-color="#EA9810"/><stop offset="0.4" stop-color="#E98E0D"/><stop offset="0.5" stop-color="#EB810E"/><stop offset="0.6" stop-color="#EC7413"/><stop offset="0.7" stop-color="#EC6819"/><stop offset="0.8" stop-color="#E85827"/><stop offset="0.9" stop-color="#E54937"/><stop offset="1.0" stop-color="#E4423F"/></linearGradient><linearGradient id="ws-mark-g2" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><linearGradient id="ws-mark-g3" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#EDAD20"/><stop offset="0.1" stop-color="#ECA61B"/><stop offset="0.2" stop-color="#ECA016"/><stop offset="0.3" stop-color="#EA9810"/><stop offset="0.4" stop-color="#E98E0D"/><stop offset="0.5" stop-color="#EB810E"/><stop offset="0.6" stop-color="#EC7413"/><stop offset="0.7" stop-color="#EC6819"/><stop offset="0.8" stop-color="#E85827"/><stop offset="0.9" stop-color="#E54937"/><stop offset="1.0" stop-color="#E4423F"/></linearGradient><linearGradient id="ws-mark-g4" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><filter id="ws-mark-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter><clipPath id="ws-mark-c0"><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z"/></clipPath><clipPath id="ws-mark-c1"><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z"/></clipPath><clipPath id="ws-mark-c3"><path d="M23.16 31.39A1.01 1.01 0 0 1 23.92 31.39L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L43.23 55.11A1.01 1.01 0 0 1 42.46 55.12L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z"/></clipPath><linearGradient id="ws-mark-x0" gradientUnits="userSpaceOnUse" x1="30.0" y1="0" x2="34.5" y2="0"><stop offset="0" stop-color="#D35A0A" stop-opacity="0"/><stop offset="1" stop-color="#D35A0A" stop-opacity=".12"/></linearGradient></defs><path d="M46.21 41.01A1.01 1.01 0 0 1 46.99 41.01L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L30.52 60.45A5.92 5.92 0 0 1 22.77 57.28L22.77 57.28A5.92 5.92 0 0 1 25.93 49.53Z" fill="url(#ws-mark-g4)"/><path d="M23.16 31.39A1.01 1.01 0 0 1 23.92 31.39L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L43.23 55.11A1.01 1.01 0 0 1 42.46 55.12L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" fill="url(#ws-mark-g3)"/><g clip-path="url(#ws-mark-c3)"><path d="M42.83 23.42A1.01 1.01 0 0 1 43.59 23.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L23.22 47.09A1.01 1.01 0 0 1 22.46 47.10L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" transform="translate(0 3.2)" fill="#C2380F" filter="url(#ws-mark-sh)"/></g><path d="M42.83 23.42A1.01 1.01 0 0 1 43.59 23.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L23.22 47.09A1.01 1.01 0 0 1 22.46 47.10L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" fill="url(#ws-mark-g2)"/><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" fill="url(#ws-mark-g1)"/><g clip-path="url(#ws-mark-c1)"><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" transform="translate(0 3.2)" fill="#D35A0A" filter="url(#ws-mark-sh)"/></g><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" fill="url(#ws-mark-g0)"/><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" clip-path="url(#ws-mark-c0)" fill="url(#ws-mark-x0)"/></svg>
+</span>
+                    <span class="brand-name">WireStack</span>
+                </a>
+                <button class="sidebar-close" type="button" data-nav-close aria-label="Zavřít navigaci">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="sidebar-tools">
+                <div class="locale-switcher" data-locale-switcher>
+    <button class="locale-trigger" type="button" data-locale-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Switch language">
+        <svg class="locale-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        <span class="locale-current">Čeština</span>
+        <svg class="locale-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="locale-menu" data-locale-menu role="listbox" hidden>
+        <p class="locale-menu-title">Language</p>
+                    <a
+                class="locale-item"
+                href="../../../../core/foundation/html-policy/"
+                role="option"
+                aria-selected="false"
+                data-locale-code="en"
+            >
+                <span class="locale-item-label">English</span>
+                            </a>
+                    <a
+                class="locale-item is-current"
+                href="../../../../cs/core/foundation/html-policy/"
+                role="option"
+                aria-selected="true"
+                data-locale-code="cs"
+            >
+                <span class="locale-item-label">Čeština</span>
+                                    <svg class="locale-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            </a>
+            </div>
+</div>
+                <div class="version-switcher" data-version-switcher>
+    <button class="version-trigger" type="button" data-version-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Switch documentation version">
+        <span class="version-current">v2.x</span>
+        <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="version-menu" data-version-menu role="listbox" hidden>
+        <p class="version-menu-title">Version</p>
+                                    <a class="version-item is-current" href="../../../../cs/" role="option" aria-selected="true">
+                    <span class="version-item-label">v2.x</span>
+                                            <span class="version-tag is-current">Latest</span>
+                                    </a>
+                        </div>
+</div>
+            </div>
+
+            <nav class="sidebar-nav">
+            <section class="nav-section">
+            <h2>Začínáme</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../../documentation/">
+                                Dokumentace Wire                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/installation/">
+                                Instalace Wire                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/getting-started/">
+                                Začínáme                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/configuration/">
+                                Konfigurace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/authorization/">
+                                Autorizace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/theming/">
+                                Vzhled a přizpůsobení                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/testing/">
+                                Testování                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/cookbook/">
+                                Kuchařka                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/error-handling/">
+                                Ošetření chyb                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/troubleshooting/">
+                                Řešení potíží                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/upgrade/">
+                                Návod k upgradu                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../start/project-map/">
+                                Mapa projektu                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Formuláře</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../../forms/overview/">
+                                Wire Forms                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../forms/validation/">
+                                Validace formulářů                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../forms/reactive-fields/">
+                                Reaktivní pole                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../forms/save-lifecycle/">
+                                Životní cyklus ukládání                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../forms/autosave/">
+                                Automatické ukládání                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../forms/custom-fields/">
+                                Rozšíření formulářů                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Pole</span>
+                                <span class="nav-group-count">35</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/">
+                                            Pole formulářů                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/alert/">
+                                            Alert                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/belongs-to-select/">
+                                            BelongsToSelect                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/builder/">
+                                            Builder                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/button/">
+                                            Button                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/checkbox/">
+                                            Checkbox                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/checkbox-list/">
+                                            CheckboxList                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/code-editor/">
+                                            CodeEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/color-picker/">
+                                            ColorPicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/date-range-picker/">
+                                            DateRangePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/date-time-picker/">
+                                            DateTimePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/file-upload/">
+                                            FileUpload                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/hidden/">
+                                            Hidden                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/html/">
+                                            Html                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/key-value/">
+                                            KeyValue                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/markdown-editor/">
+                                            MarkdownEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/money-input/">
+                                            MoneyInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/morph-to-select/">
+                                            MorphToSelect                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/otp-input/">
+                                            OtpInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/phone-input/">
+                                            PhoneInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/placeholder/">
+                                            Placeholder                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/radio/">
+                                            Radio                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/rating/">
+                                            Rating                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/repeater/">
+                                            Repeater                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/rich-editor/">
+                                            RichEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/select/">
+                                            Select                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/signature-pad/">
+                                            SignaturePad                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/slider/">
+                                            Slider                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/tags/">
+                                            Tags                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/textarea/">
+                                            Textarea                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/text-input/">
+                                            TextInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/time-picker/">
+                                            TimePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/tiptap-editor/">
+                                            TiptapEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/toggle/">
+                                            Toggle                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../forms/fields/view-field/">
+                                            ViewField                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Tabulka</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../../table/overview/">
+                                Wire Table                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Columns</span>
+                                <span class="nav-group-count">25</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/">
+                                            Sloupce                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/relations/">
+                                            Cesty relací a tečková notace                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/casts/">
+                                            Enum a JSON casty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/badge/">
+                                            BadgeColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/boolean/">
+                                            BooleanColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/button/">
+                                            ButtonColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/checkbox/">
+                                            CheckboxColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/color/">
+                                            ColorColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/icon/">
+                                            IconColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/image/">
+                                            ImageColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/metric/">
+                                            MetricColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/money/">
+                                            MoneyColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/phone/">
+                                            PhoneColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/poll/">
+                                            PollColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/rating/">
+                                            RatingColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/select/">
+                                            SelectColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/split/">
+                                            SplitColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/stacked/">
+                                            StackedColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/tags/">
+                                            TagsColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/text/">
+                                            TextColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/text-input/">
+                                            TextInputColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/toggle/">
+                                            ToggleColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/editing/">
+                                            Editace a filtry na úrovni sloupce                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/fill-handle/">
+                                            Fill handle (vyplňování tažením jako v Excelu)                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/columns/patterns/">
+                                            Vzory a recepty                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Filters</span>
+                                <span class="nav-group-count">12</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/">
+                                            Filtry                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/date/">
+                                            DateFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/number-range/">
+                                            NumberRangeFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/query-builder/">
+                                            QueryBuilderFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/select/">
+                                            SelectFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/ternary/">
+                                            TernaryFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/text/">
+                                            TextFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/trashed/">
+                                            TrashedFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/relationships/">
+                                            Filtry relací a podřádků                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/column-level/">
+                                            Filtry na úrovni sloupce                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/custom/">
+                                            Vlastní třída filtru                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../../table/filters/patterns/">
+                                            Vzory a recepty                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/actions/">
+                                Akce tabulky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/record-actions/">
+                                Celořádkové akce (Record Actions)                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/selection/">
+                                Výběr řádků                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/gestures/">
+                                Vrstva gest                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/inactive-records/">
+                                Neaktivní záznamy                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/exports/">
+                                Exporty tabulky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/imports/">
+                                Importy tabulky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/summaries/">
+                                Souhrny                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/grouping/">
+                                Seskupení řádků                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/sub-rows/">
+                                Podřádky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/relation-managers/">
+                                Správci relací                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/notifications/">
+                                Notifikace tabulky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/data-sources/">
+                                Zdroje dat                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../table/advanced/">
+                                Pokročilé funkce                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Core</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../overview/">
+                                Wire Core                            </a>
+                        </li>
+                                                                                <li class="nav-group is-open" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="true">
+                                <span class="nav-group-label">Foundation</span>
+                                <span class="nav-group-count">6</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../">
+                                            Foundation                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../icons/">
+                                            Ikony                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../colors/">
+                                            Barvy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../enums/">
+                                            Enumy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../blade-components/">
+                                            Blade komponenty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="is-active" href="./">
+                                            HtmlPolicy                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Actions</span>
+                                <span class="nav-group-count">7</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../actions/">
+                                            Akce                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../actions/modals/">
+                                            Modaly akcí                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../actions/lifecycle/">
+                                            Životní cyklus a fronty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../actions/appearance/">
+                                            Tlačítka a vzhled                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../actions/standalone/">
+                                            Akce mimo tabulku                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../actions/preview/">
+                                            PreviewAction                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../actions/workflow/">
+                                            Workflow a přechody                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modals/">
+                                Modaly                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Notifikace</span>
+                                <span class="nav-group-count">5</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../notifications/">
+                                            Notifikace                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../notifications/toasts/">
+                                            Toasty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../notifications/persistent/">
+                                            Perzistentní notifikace                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../notifications/usage/">
+                                            Odkud je posílat                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../notifications/custom-drivers/">
+                                            Vlastní drivery                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Widgets</span>
+                                <span class="nav-group-count">7</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../widgets/">
+                                            Widgety                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../widgets/stats/">
+                                            Statistiky                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../widgets/charts/">
+                                            Grafy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../widgets/progress/">
+                                            ProgressWidget                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../widgets/list/">
+                                            ListWidget                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../widgets/custom/">
+                                            Tabulky a vlastní pohledy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../widgets/dashboards/">
+                                            Dashboardy                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Infolists</span>
+                                <span class="nav-group-count">3</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../infolists/">
+                                            Infolisty                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../infolists/entries/">
+                                            Entries                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../infolists/actions/">
+                                            Akce v infolistu                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../record-panels/">
+                                Editovatelné panely                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Schema</span>
+                                <span class="nav-group-count">9</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../schema/overview/">
+                                            Schema                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../schema/layout/fieldset/">
+                                            Fieldset                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../schema/layout/flex/">
+                                            Flex                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../schema/layout/grid/">
+                                            Grid                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../schema/layout/section/">
+                                            Section                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../schema/layout/tabs/">
+                                            Tabs                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../schema/layout/wizard/">
+                                            Wizard                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../schema/callout/">
+                                            Callout                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../schema/empty-state/">
+                                            Empty State                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../global-search/">
+                                Globální hledání                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../tours/">
+                                Tour                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../tour-step/">
+                                TourStep                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../tour-welcome/">
+                                TourWelcome                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../audit/">
+                                Audit Log                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Plugins</span>
+                                <span class="nav-group-count">5</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../plugins/">
+                                            Pluginy                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../plugins/registration/">
+                                            Registrace pluginů                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../plugins/hooks/">
+                                            Hooky                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../plugins/extending/">
+                                            Rozšiřování povrchů                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../plugins/examples/">
+                                            Příklady a testování                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Panels</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../../panels/overview/">
+                                Panely                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../panels/resources/">
+                                Resources                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../panels/pages/">
+                                Stránky                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../panels/navigation/">
+                                Navigace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../panels/clusters/">
+                                Clustery                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../panels/routing/">
+                                Routování                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../panels/tenancy/">
+                                Tenancy                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../panels/modules/">
+                                Moduly                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../panels/cli/">
+                                Příkazová řádka                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Admin</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../../admin/overview/">
+                                Admin shell                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../admin/layout/">
+                                Layout                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../admin/sidebar/">
+                                Sidebar                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../admin/branding/">
+                                Branding a motiv                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Modules</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../../modules/">
+                                Hotové moduly                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../modules/users/">
+                                Modul uživatelů                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../modules/teams-and-two-factor/">
+                                Týmy a dvoufázové ověření                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../modules/auth/">
+                                Modul přihlášení                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../modules/settings/">
+                                Modul Nastavení                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../modules/tenants/">
+                                Modul firem                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../modules/notifications/">
+                                Modul notifikací                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../modules/audit/">
+                                Modul auditu                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../modules/media/">
+                                Modul médií                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Sortable</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../../sortable/overview/">
+                                Úvod                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../sortable/installation/">
+                                Instalace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../sortable/row-sorting/">
+                                Řazení řádků                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../sortable/column-sorting/">
+                                Řazení sloupců                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../sortable/board/">
+                                Tabule                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../sortable/tree/">
+                                Strom                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../sortable/customization/">
+                                Přizpůsobení                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../sortable/advanced/">
+                                Pokročilé použití                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../sortable/api-reference/">
+                                Reference API                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Boost</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../../boost/overview/">
+                                Úvod                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../boost/installation/">
+                                Instalace                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../boost/mcp-tools/">
+                                MCP Server a nástroje                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../../boost/guidelines-and-skills/">
+                                Guidelines a Skills                            </a>
+                        </li>
+                                                </ul>
+        </section>
+    </nav>
+        </aside>
+
+        <div class="site-overlay" data-nav-close></div>
+
+        <main class="site-main">
+            <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+            <header class="topbar">
+                <button class="nav-toggle" type="button" data-nav-toggle aria-label="Otevřít navigaci">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div class="search-shell" data-search-root>
+                    <input
+                        type="search"
+                        class="search-input"
+                        placeholder="Hledat v dokumentaci…"
+                        autocomplete="off"
+                        spellcheck="false"
+                        data-search-input
+                    >
+                    <span class="search-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
+                    <button class="search-cancel" type="button" data-search-close>Zrušit</button>
+                    <div
+                        class="search-results"
+                        data-search-results
+                        data-empty-title="Nic nenalezeno"
+                        data-empty-hint="Zadejte název balíčku, typ pole nebo část názvu API."
+                        hidden
+                    ></div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button search-trigger" type="button" data-search-open aria-label="Prohledat dokumentaci">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </button>
+                    <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Přepnout motiv">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                </div>
+            </header>
+            <div class="search-backdrop" data-search-close></div>
+
+            <div class="page-body">
+                <div class="content-shell">
+                    <article class="docs-article">
+                                                <div class="page-hero">
+                            <nav class="breadcrumb" aria-label="Drobečková navigace">
+                                <a href="../../../">Dokumentace</a>
+                                <span class="sep">/</span>
+                                <span class="current">Core</span>
+                            </nav>
+                            <p class="eyebrow">Core</p>
+                            <h1>HtmlPolicy</h1>
+                                                            <p class="lead">Co si bohatý obsah smí ponechat — elementy, atributy, styly, třídy a schémata URL — a jak podle toho na serveru sanitizuje každý editor i každý zobrazovací povrch.</p>
+                            
+                        </div>
+
+                                                    <details class="mobile-toc">
+                                <summary>
+                                    <span class="mobile-toc-label">Na této stránce</span>
+                                    <svg class="mobile-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </summary>
+                                <ul>
+                                                                            <li class="level-2">
+                                            <a href="#jak-to-funguje">Jak to funguje</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#zakladni-pouziti">Základní použití</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#zuzeni-a-rozsireni">Zúžení a rozšíření</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#pravidla-atributu">Pravidla atributů</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#rozsireni-aplikace">Rozšíření aplikace</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#schemata-url">Schémata URL</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#styly-a-tridy">Styly a třídy</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#prepinace-sanitizace">Přepínače sanitizace</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#vymena-sanitizeru">Výměna sanitizéru</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#rozsireny-priklad">Rozšířený příklad</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#htmlpolicy-api">HtmlPolicy API</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#souvisejici">Související</a>
+                                        </li>
+                                                                    </ul>
+                            </details>
+                        
+                        
+<p>Allow-list, podle kterého se sanitizuje bohatý obsah. Každý editor, který ukládá
+HTML, i každý povrch, který ho tiskne, se ptá stejného sanitizéru s jednou
+<code>HtmlPolicy</code>, takže otázka „co smí uložený dokument obsahovat“ má v celém stacku
+jednu odpověď. Sáhněte po ní, když je výchozí stav pro pole příliš štědrý
+(žádné obrázky v komentáři), nebo příliš přísný (vložené video na marketingové
+stránce).</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireCore\Foundation\Html\HtmlPolicy</span><span style="color: #E1E4E8;">;</span></div></code></pre>
+<h2 id="jak-to-funguje">Jak to funguje</h2>
+<p><strong>Kde to běží.</strong> Vždy na serveru, dvakrát:</p>
+<ol>
+<li><strong>Cestou dovnitř.</strong> <a href="../../../forms/fields/tiptap-editor/#sanitizace">TiptapEditor</a>
+a <a href="../../../forms/fields/rich-editor/#sanitizace">RichEditor</a> sanitizují, když se
+záznam načte do formuláře, a znovu, když se formulář ukládá — i v řádku
+repeateru a v bloku builderu. Editor v prohlížeči žádnou hranicí není:
+Livewire property vezme jakýkoli řetězec, který jí kdokoli pošle.</li>
+<li><strong>Cestou ven.</strong> <code>&lt;x-wire::rich-content&gt;</code>,
+<a href="../../infolists/entries/#htmlentry"><code>HtmlEntry</code></a> a
+<a href="../../../table/columns/text/#bohaty-obsah-se-zminkami"><code>TextColumn::richContent()</code></a>
+sanitizují před vytištěním, protože sloupec může obsahovat obsah zapsaný dřív,
+než editory začaly sanitizovat, nebo zapsaný něčím, co editor není.</li>
+</ol>
+<p>Práci dělá kontrakt <code>SanitizesHtml</code>
+(<code>NyonCode\WireCore\Foundation\Contracts\SanitizesHtml</code>), ve výchozím stavu
+navázaný na <code>SymfonyHtmlSanitizer</code> nad <code>symfony/html-sanitizer</code>. Pro každou
+odlišnou politiku se postaví jeden nakonfigurovaný sanitizér a během requestu se
+používá znovu, takže tabulka bohatých buněk zaplatí konfiguraci jednou.</p>
+<p><strong>Co politika nejmenuje</strong>, ve dvou stupních:</p>
+<ul>
+<li>běžný element nesoucí text — <code>div</code>, <code>h4</code>, <code>font</code>, buňka tabulky při vypnutých
+tabulkách — se <strong>rozbalí</strong>: tag zmizí, slova zůstanou;</li>
+<li>cokoli jiného — <code>script</code>, <code>style</code>, <code>iframe</code>, <code>object</code>, <code>svg</code>, prvky formuláře,
+neznámý tag — <strong>zmizí i s obsahem</strong>, což je kód nebo druhý dokument, nikdy text,
+který chtěl autor zachovat.</li>
+</ul>
+<p><strong>Atributy</strong> zmizí, pokud je politika pro daný element nejmenuje. Dále:</p>
+<ul>
+<li><code>href</code> si nechá jen <strong>schémata odkazů</strong> (výchozí <code>http</code>, <code>https</code>, <code>mailto</code>,
+<code>tel</code>), <code>src</code> jen <strong>schémata médií</strong> (výchozí <code>http</code>, <code>https</code>); URL bez schématu
+(<code>/articles/12</code>, <code>#top</code>) zůstane, dokud jsou relativní URL povolená. Schéma se
+čte tak, jak ho čte prohlížeč — <code>java&amp;#x09;script:</code> je i pro kontrolu
+<code>javascript:</code>;</li>
+<li><code>style</code> si nechá jen deklarace, jejichž vlastnost politika povoluje a jejichž
+hodnota odpovídá jejímu vzoru — z <code>text-align: center; position: fixed</code> zůstane
+zarovnání;</li>
+<li><code>class</code> si nechá jen povolené tokeny. V aplikaci s Tailwindem třída není
+neškodná: <code>fixed inset-0 z-50</code> položí přes administraci neviditelnou vrstvu;</li>
+<li>atribut povolený s <a href="#pravidla-atributu"><code>AttributeRule</code></a> si nechá jen hodnotu,
+kterou pravidlo přijme — vzor, seznam, kontrolu schématu URL, vlastní Closure.
+Povolování se sčítá: když dvě ohlášení jmenují stejný atribut na stejném
+elementu, zůstane hodnota, kterou přijme kterékoli z nich, a atribut povolený
+bez pravidla bere jakoukoli hodnotu;</li>
+<li>každý odkaz dostane <code>rel="noopener noreferrer nofollow"</code> — <code>rel</code>, který píše
+TipTap — takže <code>target="_blank"</code> nikdy nepředá otevřené stránce <code>window.opener</code>.</li>
+</ul>
+<p><strong>Výchozí stav.</strong> <code>HtmlPolicy::richContent()</code> je vše, co umí napsat editor
+WireStacku: TiptapEditor se všemi rozšířeními, slovník RichEditoru a <code>h4</code>–<code>h6</code>
+ze staršího obsahu.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Atributy, které si nechá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p</code>, <code>h1</code>–<code>h6</code></td>
+<td><code>style</code> (jen <code>text-align</code>)</td>
+</tr>
+<tr>
+<td><code>strong</code>, <code>b</code>, <code>em</code>, <code>i</code>, <code>u</code>, <code>s</code>, <code>strike</code>, <code>del</code>, <code>br</code>, <code>hr</code>, <code>pre</code>, <code>blockquote</code>, <code>ul</code>, <code>li</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ol</code></td>
+<td><code>start</code>, <code>type</code></td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td><code>class</code> (<code>language-*</code>)</td>
+</tr>
+<tr>
+<td><code>mark</code></td>
+<td><code>data-color</code></td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td><code>href</code>, <code>target</code>, <code>rel</code>, <code>class</code>, <code>title</code></td>
+</tr>
+<tr>
+<td><code>img</code></td>
+<td><code>src</code>, <code>alt</code>, <code>title</code>, <code>width</code>, <code>height</code>, <code>data-media-id</code></td>
+</tr>
+<tr>
+<td><code>table</code>, <code>col</code></td>
+<td><code>style</code> (<code>width</code>, <code>min-width</code>)</td>
+</tr>
+<tr>
+<td><code>colgroup</code>, <code>thead</code>, <code>tbody</code>, <code>tr</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>th</code>, <code>td</code></td>
+<td><code>colspan</code>, <code>rowspan</code>, <code>colwidth</code>, <code>style</code></td>
+</tr>
+<tr>
+<td><code>span</code></td>
+<td><code>class</code>, <code>data-type</code>, <code>data-id</code>, <code>data-mention-type</code>, <code>data-mention-trigger</code> (zmínka)</td>
+</tr>
+</tbody>
+</table>
+<p>Povolené třídy: <code>text-primary-600</code>, <code>underline</code>, <code>cursor-pointer</code> (styl odkazu,
+který píše TiptapEditor), <code>wire-mention</code> a <code>language-*</code>.</p>
+<p>Editor to zúží na to, co produkují jeho vlastní rozšíření — TiptapEditor bez
+<code>withImages()</code> zahodí <code>img</code>. Zobrazovací povrch si nechá celý výchozí stav,
+protože neví, který editor sloupec napsal — a k tomu, co aplikace zaregistrovala
+v <a href="#rozsireni-aplikace"><code>RichContentExtensions</code></a>, což respektuje i každý editor.</p>
+<p><strong>Pasti.</strong></p>
+<ul>
+<li><em>Každá metoda vrací kopii.</em> Politika je neměnná hodnota; closure, která zavolá
+<code>withoutElements()</code> a vrátí původní objekt, nezměnila nic.</li>
+<li><em>Entity v uloženém textu se změní.</em> Sanitizér dokument znovu serializuje, takže
+<code>"</code> v textu se uloží jako <code>&amp;#34;</code> a prázdný tag jako <code>&lt;img /&gt;</code>. Stránka se
+vykreslí stejně; porovnání bajtů s tím, co přišlo, ne.</li>
+<li><em>Vlastní volání <code>MentionRenderer</code> nesanitizuje.</em> Jen dohledá zmínky. Tiskněte
+přes <code>&lt;x-wire::rich-content&gt;</code> nebo <code>RichContentRenderer</code>.</li>
+</ul>
+<h2 id="zakladni-pouziti">Základní použití</h2>
+<p>Pole, které nemá ukládat obrázky, ať dostane cokoli:</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireCore\Foundation\Html\HtmlPolicy</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireForms\Components\TiptapEditor</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #79B8FF;">TiptapEditor</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">make</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;comment&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">sanitizeUsing</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #E1E4E8;"> $policy) =&gt; $policy</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withoutElements</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;img&#39;</span><span style="color: #E1E4E8;">))</span></div></code></pre>
+<p>Closure dostane výchozí politiku pole a vrátí tu, která se má použít. Předání
+<code>HtmlPolicy</code> místo closure výchozí stav rovnou nahradí.</p>
+<h2 id="zuzeni-a-rozsireni">Zúžení a rozšíření</h2>
+<p><code>withoutElements()</code> a <code>withoutAttributes()</code> ubírají; <code>allowElement()</code> přidá element,
+nebo atributy k již povolenému:</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">richContent</span><span style="color: #E1E4E8;">()</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withoutElements</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;table&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;thead&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;tbody&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;tr&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;th&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;td&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withoutAttributes</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;a&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;target&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowElement</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;iframe&#39;</span><span style="color: #E1E4E8;">, [</span><span style="color: #9ECBFF;">&#39;src&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;width&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;height&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;allowfullscreen&#39;</span><span style="color: #E1E4E8;">])</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowElement</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;p&#39;</span><span style="color: #E1E4E8;">, [</span><span style="color: #9ECBFF;">&#39;data-callout&#39;</span><span style="color: #E1E4E8;">])</span></div></code></pre>
+<p>Element, který by sanitizér jinak zahodil celý (tady <code>iframe</code>), zůstane, jakmile ho
+politika povolí — jeho <code>src</code> ale pořád musí projít schématy médií.</p>
+<h2 id="pravidla-atributu">Pravidla atributů</h2>
+<p>Atribut uvedený jménem bere jakoukoli hodnotu. Namapovaný na pravidlo bere jen
+hodnoty, které pravidlo přijme; hodnota, která neprojde, zmizí a element zůstane:</p>
+<pre class="torchlight has-focus-lines" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireCore\Foundation\Html\AttributeRule</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">richContent</span><span style="color: #E1E4E8;">()</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowElement</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;a&#39;</span><span style="color: #E1E4E8;">, [</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        </span><span style="color: #9ECBFF;">&#39;data-type&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> [</span><span style="color: #9ECBFF;">&#39;nexus-link&#39;</span><span style="color: #E1E4E8;">],                         </span><span style="color: #6A737D;">// jedna z těchto </span></div><div class='line line-focus'><span style="color: #E1E4E8;">        </span><span style="color: #9ECBFF;">&#39;data-document-id&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> </span><span style="color: #9ECBFF;">&#39;/</span><span style="color: #F97583;">^</span><span style="color: #DBEDFF;">[0-9a-hjkmnp-tv-z]{26}</span><span style="color: #F97583;">$</span><span style="color: #9ECBFF;">/i&#39;</span><span style="color: #E1E4E8;">,              </span><span style="color: #6A737D;">// regex</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        </span><span style="color: #9ECBFF;">&#39;data-preview&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">AttributeRule</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">url</span><span style="color: #E1E4E8;">(),                </span><span style="color: #6A737D;">// schémata odkazů </span></div><div class='line'><span style="color: #E1E4E8;">    ])</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowElements</span><span style="color: #E1E4E8;">([</span></div><div class='line'><span style="color: #E1E4E8;">        </span><span style="color: #9ECBFF;">&#39;figure&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> [</span><span style="color: #9ECBFF;">&#39;data-media-id&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">AttributeRule</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">integer</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">1</span><span style="color: #E1E4E8;">)],</span></div><div class='line'><span style="color: #E1E4E8;">        </span><span style="color: #9ECBFF;">&#39;figcaption&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> [],</span></div><div class='line'><span style="color: #E1E4E8;">    ])</span></div></code></pre>
+<p>Regex v řetězci, seznam a Closure jsou zkrácené zápisy <code>AttributeRule::pattern()</code>,
+<code>oneOf()</code> a <code>using()</code>. Pravidlo, které nemůže fungovat — regex, který se
+nezkompiluje, prázdný seznam — vyhodí <code>HtmlPolicyException</code> tam, kde je ohlášené,
+ne při prvním uložení. <code>url()</code> a <code>mediaUrl()</code> spouštějí stejnou kontrolu schématu
+jako <code>href</code> a <code>src</code>, takže atribut <code>data-*</code> s URL přes ni <code>javascript:</code> nepropašuje.</p>
+<p>Pravidlo nikdy nezúží atribut, který už je otevřený: <code>span</code> zmínky bere jakýkoli
+<code>data-type</code> a vlastní uzel vykreslený jako <code>&lt;span data-type="…"&gt;</code> mu <code>mention</code>
+nevezme. <code>withoutAttributes()</code> a <code>withoutElements()</code> odeberou pravidla atributu
+spolu s ním.</p>
+<table>
+<thead>
+<tr>
+<th>Pravidlo</th>
+<th>Nechá si</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AttributeRule::pattern(string $regex)</code></td>
+<td>hodnotu odpovídající regexu, beze změny</td>
+</tr>
+<tr>
+<td><code>AttributeRule::oneOf(array $values)</code></td>
+<td>jednu z hodnot — <code>"2"</code> odpovídá <code>2</code>, zůstane hodnota ze seznamu</td>
+</tr>
+<tr>
+<td><code>AttributeRule::url()</code></td>
+<td>URL se schématem odkazu, nebo relativní</td>
+</tr>
+<tr>
+<td><code>AttributeRule::mediaUrl()</code></td>
+<td>URL se schématem médií, nebo relativní</td>
+</tr>
+<tr>
+<td><code>AttributeRule::using(Closure $check)</code></td>
+<td>hodnotu, kterou přijme <code>fn (mixed $value): bool</code></td>
+</tr>
+<tr>
+<td><code>AttributeRule::string()</code></td>
+<td>jakýkoli řetězec nebo číslo, jako řetězec</td>
+</tr>
+<tr>
+<td><code>AttributeRule::integer(?int $min = null, ?int $max = null)</code></td>
+<td>celé číslo v mezích</td>
+</tr>
+<tr>
+<td><code>AttributeRule::integerList()</code></td>
+<td>seznam celých čísel nebo null</td>
+</tr>
+<tr>
+<td><code>AttributeRule::classes()</code></td>
+<td>tokeny tříd, které politika povoluje</td>
+</tr>
+<tr>
+<td><code>AttributeRule::fixed(string $value)</code></td>
+<td>vždy tuto hodnotu</td>
+</tr>
+<tr>
+<td><code>-&gt;required(bool $condition = true)</code></td>
+<td>na uzlu nebo značce TipTapu: chybějící nebo neplatná hodnota odstraní uzel</td>
+</tr>
+</tbody>
+</table>
+<p>Pravidlo <code>using()</code> má klíč podle identity Closure, takže politika postavená s novou
+Closure při každém požadavku se pokaždé konfiguruje znovu. Sanitizér si drží
+nejvýš 32 nakonfigurovaných politik a nejstarší zahodí, takže dlouho běžící worker
+neroste; kde to jde stejně vyjádřit, dejte přednost <code>pattern()</code> nebo <code>oneOf()</code>.</p>
+<h2 id="rozsireni-aplikace">Rozšíření aplikace</h2>
+<p>Aplikace s vlastním rozšířením TipTapu zaregistruje, co píše, jednou, a každý
+editor i každý zobrazovací povrch si to nechá — uzel uložený přes formulář nikdy
+neodstraní <code>&lt;x-wire::rich-content&gt;</code>, <code>HtmlEntry</code> ani <code>TextColumn::richContent()</code>:</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireCore\Foundation\Html\RichContentExtensions</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #6A737D;">// AppServiceProvider::boot()</span></div><div class='line'><span style="color: #B392F0;">app</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">RichContentExtensions</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">)</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowNode</span><span style="color: #E1E4E8;">(</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #9ECBFF;">&#39;nexusLink&#39;</span><span style="color: #E1E4E8;">,</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #B392F0;">attributes</span><span style="color: #E1E4E8;">: [</span><span style="color: #9ECBFF;">&#39;documentId&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">AttributeRule</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">pattern</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;/</span><span style="color: #F97583;">^</span><span style="color: #DBEDFF;">[0-9a-hjkmnp-tv-z]{26}</span><span style="color: #F97583;">$</span><span style="color: #9ECBFF;">/i&#39;</span><span style="color: #E1E4E8;">)</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">required</span><span style="color: #E1E4E8;">()],</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #B392F0;">renderedAs</span><span style="color: #E1E4E8;">: [</span><span style="color: #9ECBFF;">&#39;a&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> [</span><span style="color: #9ECBFF;">&#39;data-type&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> [</span><span style="color: #9ECBFF;">&#39;nexus-link&#39;</span><span style="color: #E1E4E8;">], </span><span style="color: #9ECBFF;">&#39;data-document-id&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> </span><span style="color: #9ECBFF;">&#39;/</span><span style="color: #F97583;">^</span><span style="color: #DBEDFF;">[0-9a-hjkmnp-tv-z]{26}</span><span style="color: #F97583;">$</span><span style="color: #9ECBFF;">/i&#39;</span><span style="color: #E1E4E8;">]],</span></div><div class='line'><span style="color: #E1E4E8;">);</span></div></code></pre>
+<p><code>renderedAs</code> je HTML, do kterého se uzel vykreslí, <code>tag =&gt; atributy</code> tak, jak to
+bere <code>allowElement()</code>; rozšíří výchozí politiku každého zobrazovacího povrchu
+i každého editoru. <code>attributes</code> je strana JSON TipTapu — viz
+<a href="../../../forms/fields/tiptap-editor/#vlastni-uzly-a-znacky">TiptapEditor → Vlastní uzly a značky</a>.
+Politika předaná explicitně (<code>sanitizeUsing(HtmlPolicy)</code>, <code>:policy</code>) nahradí
+výchozí a s ní i zaregistrovaná rozšíření; Closure dostane výchozí politiku včetně
+nich. Registr je singleton plněný v <code>boot()</code> — pod Octane bezpečný, dokud do něj
+nic nezapisuje během požadavku.</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowNode</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $type, </span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $attributes </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> [], </span><span style="color: #F97583;">bool</span><span style="color: #E1E4E8;"> $content </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">true</span><span style="color: #E1E4E8;">, </span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $renderedAs </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> [])</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowMark</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $type, </span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $attributes </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> [], </span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $renderedAs </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> [])</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">htmlPolicy</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">?</span><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #E1E4E8;"> $base </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">null</span><span style="color: #E1E4E8;">)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #E1E4E8;">   </span><span style="color: #6A737D;">// výchozí: richContent() + každé renderedAs</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodes</span><span style="color: #E1E4E8;">(): </span><span style="color: #F97583;">array</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">marks</span><span style="color: #E1E4E8;">(): </span><span style="color: #F97583;">array</span></div></code></pre>
+<h2 id="schemata-url">Schémata URL</h2>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">richContent</span><span style="color: #E1E4E8;">()</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">linkSchemes</span><span style="color: #E1E4E8;">([</span><span style="color: #9ECBFF;">&#39;https&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;mailto&#39;</span><span style="color: #E1E4E8;">])     </span><span style="color: #6A737D;">// žádné holé http, žádné tel:</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">mediaSchemes</span><span style="color: #E1E4E8;">([</span><span style="color: #9ECBFF;">&#39;https&#39;</span><span style="color: #E1E4E8;">])</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowRelativeUrls</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">false</span><span style="color: #E1E4E8;">)             </span><span style="color: #6A737D;">// jen absolutní URL</span></div></code></pre>
+<p>Stejná pravidla kontrolují atributy odkazů a obrázků v TipTap JSON dokumentu, takže
+oba výstupní formáty odmítnou tytéž URL.</p>
+<h2 id="styly-a-tridy">Styly a třídy</h2>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">richContent</span><span style="color: #E1E4E8;">()</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowStyles</span><span style="color: #E1E4E8;">([</span><span style="color: #9ECBFF;">&#39;color&#39;</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">=&gt;</span><span style="color: #E1E4E8;"> </span><span style="color: #9ECBFF;">&#39;/</span><span style="color: #F97583;">^</span><span style="color: #DBEDFF;">#[0-9a-f]{6}</span><span style="color: #F97583;">$</span><span style="color: #9ECBFF;">/i&#39;</span><span style="color: #E1E4E8;">])   </span><span style="color: #6A737D;">// vlastnost =&gt; vzor její hodnoty</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withoutStyles</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;width&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;min-width&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowClasses</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;prose-lead&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;callout-*&#39;</span><span style="color: #E1E4E8;">)          </span><span style="color: #6A737D;">// přesně, nebo prefix končící *</span></div></code></pre>
+<h2 id="prepinace-sanitizace">Přepínače sanitizace</h2>
+<p>Každý povrch, který bohatý obsah ukládá nebo tiskne, má tytéž dva přepínače ze
+sdíleného concernu <code>InteractsWithHtmlSanitization</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Metoda</th>
+<th>Přijímá</th>
+<th>Co dělá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sanitizeUsing()</code></td>
+<td><code>HtmlPolicy|Closure|null</code></td>
+<td>Nahradí výchozí politiku, nebo ji upraví: <code>fn (HtmlPolicy $default): HtmlPolicy</code>. <code>null</code> vrátí výchozí</td>
+</tr>
+<tr>
+<td><code>dangerouslySkipSanitization()</code></td>
+<td><code>bool</code> — výchozí <code>true</code></td>
+<td>Ponechá HTML přesně tak, jak je napsané. Jen důvěryhodní autoři</td>
+</tr>
+<tr>
+<td><code>isHtmlSanitized()</code></td>
+<td>—</td>
+<td>Zda je sanitizace zapnutá</td>
+</tr>
+<tr>
+<td><code>getHtmlPolicy()</code></td>
+<td>—</td>
+<td>Platná politika</td>
+</tr>
+</tbody>
+</table>
+<p>Mají je <code>TiptapEditor</code>, <code>RichEditor</code>, <code>HtmlEntry</code> a <code>TextColumn</code> (kde platí pro
+<code>richContent()</code>). Blade komponenta bere tytéž dva jako atributy:</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-blade"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #E1E4E8;">&lt;</span><span style="color: #FDAEB7;">x-wire::rich-content</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">:html</span><span style="color: #E1E4E8;">=</span><span style="color: #9ECBFF;">&quot;$post-&gt;body&quot;</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">:policy</span><span style="color: #E1E4E8;">=</span><span style="color: #9ECBFF;">&quot;$policy&quot;</span><span style="color: #E1E4E8;"> /&gt;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #6A737D;">{{-- Obsah, který píšou jen důvěryhodní autoři --}}</span></div><div class='line'><span style="color: #E1E4E8;">&lt;</span><span style="color: #FDAEB7;">x-wire::rich-content</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">:html</span><span style="color: #E1E4E8;">=</span><span style="color: #9ECBFF;">&quot;$page-&gt;body&quot;</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">dangerously-skip-sanitization</span><span style="color: #E1E4E8;"> /&gt;</span></div></code></pre>
+<p><code>dangerouslySkipSanitization()</code> se jmenuje tak, aby se při review našel. Sáhněte
+po něm jen u sloupce, do kterého nepíše nikdo jiný než důvěryhodní autoři — nikdy
+u ničeho, co plní uživatel, formulář nebo import.</p>
+<h2 id="vymena-sanitizeru">Výměna sanitizéru</h2>
+<p>Navažte vlastní implementaci kontraktu a použije ji každý editor i povrch:</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireCore\Foundation\Contracts\SanitizesHtml</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #79B8FF;">$this</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">app</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">singleton</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">SanitizesHtml</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">, </span><span style="color: #79B8FF;">MyHtmlSanitizer</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">);</span></div></code></pre>
+<p>Implementace musí být idempotentní — sanitizace vlastního výstupu nic nezmění — a
+nikdy nesmí vrátit markup, který politika nepovoluje.</p>
+<h2 id="rozsireny-priklad">Rozšířený příklad</h2>
+<p>Marketingová stránka s vloženými videi, editovaná ve formuláři administrace a
+zobrazená na veřejném webu se stejnou politikou:</p>
+<pre class="torchlight has-focus-lines" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">namespace</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">App\Support</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireCore\Foundation\Html\HtmlPolicy</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #F97583;">final</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">class</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">PagePolicy</span></div><div class='line'><span style="color: #E1E4E8;">{</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">public</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">static</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">make</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">HtmlPolicy</span></div><div class='line'><span style="color: #E1E4E8;">    {</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        </span><span style="color: #F97583;">return</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">richContent</span><span style="color: #E1E4E8;">()                                </span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowElement</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;iframe&#39;</span><span style="color: #E1E4E8;">, [</span><span style="color: #9ECBFF;">&#39;src&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;width&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;height&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #9ECBFF;">&#39;allowfullscreen&#39;</span><span style="color: #E1E4E8;">])</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">mediaSchemes</span><span style="color: #E1E4E8;">([</span><span style="color: #9ECBFF;">&#39;https&#39;</span><span style="color: #E1E4E8;">])</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withoutElements</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;mark&#39;</span><span style="color: #E1E4E8;">);                                  </span></div><div class='line'><span style="color: #E1E4E8;">    }</span></div><div class='line'><span style="color: #E1E4E8;">}</span></div></code></pre>
+<pre class="torchlight has-focus-lines" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">App\Support\PagePolicy</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireCore\Infolists\Components\HtmlEntry</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireForms\Components\TiptapEditor</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #6A737D;">// Formulář</span></div><div class='line'><span style="color: #79B8FF;">TiptapEditor</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">make</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;body&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withImages</span><span style="color: #E1E4E8;">()</span></div><div class='line line-focus'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">sanitizeUsing</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">PagePolicy</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">make</span><span style="color: #E1E4E8;">())    </span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #6A737D;">// Stránka detailu v administraci</span></div><div class='line'><span style="color: #79B8FF;">HtmlEntry</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">make</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;body&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">sanitizeUsing</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">PagePolicy</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">make</span><span style="color: #E1E4E8;">())    </span></div></code></pre>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-blade"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #6A737D;">{{-- Veřejný web --}}</span></div><div class='line'><span style="color: #E1E4E8;">&lt;</span><span style="color: #FDAEB7;">x-wire::rich-content</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">:html</span><span style="color: #E1E4E8;">=</span><span style="color: #9ECBFF;">&quot;$page-&gt;body&quot;</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">:policy</span><span style="color: #E1E4E8;">=</span><span style="color: #9ECBFF;">&quot;\App\Support\PagePolicy::make()&quot;</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">class</span><span style="color: #E1E4E8;">=</span><span style="color: #9ECBFF;">&quot;prose&quot;</span><span style="color: #E1E4E8;"> /&gt;</span></div></code></pre>
+<h2 id="htmlpolicy-api">HtmlPolicy API</h2>
+<pre class="torchlight has-focus-lines" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">richContent</span><span style="color: #E1E4E8;">(): </span><span style="color: #79B8FF;">HtmlPolicy</span><span style="color: #E1E4E8;">        </span><span style="color: #6A737D;">// vše, co umí napsat editor WireStacku</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowElement</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $tag, </span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $attributes </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> [])  </span><span style="color: #6A737D;">// přidá element, nebo atributy k němu; &#39;jméno&#39; nebo &#39;jméno&#39; =&gt; pravidlo </span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowElements</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $elements)             </span><span style="color: #6A737D;">// [&#39;tag&#39; =&gt; [atributy], …], každý jako u allowElement()</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withoutElements</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">...</span><span style="color: #E1E4E8;">$tags)           </span><span style="color: #6A737D;">// tyto elementy už nepovolí</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withoutAttributes</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $tag, </span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">...</span><span style="color: #E1E4E8;">$attributes) </span><span style="color: #6A737D;">// atributy na jednom elementu už nepovolí</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowStyles</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $properties)             </span><span style="color: #6A737D;">// [&#39;vlastnost&#39; =&gt; &#39;/regex pro její hodnotu/&#39;]</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">withoutStyles</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">...</span><span style="color: #E1E4E8;">$properties)       </span><span style="color: #6A737D;">// tyto vlastnosti stylu už nepovolí</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowClasses</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">...</span><span style="color: #E1E4E8;">$classes)           </span><span style="color: #6A737D;">// přesné názvy tříd, nebo prefix končící *</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">linkSchemes</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $schemes)                </span><span style="color: #6A737D;">// výchozí [&#39;http&#39;, &#39;https&#39;, &#39;mailto&#39;, &#39;tel&#39;]</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">mediaSchemes</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;"> $schemes)               </span><span style="color: #6A737D;">// výchozí [&#39;http&#39;, &#39;https&#39;]</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowRelativeUrls</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">bool</span><span style="color: #E1E4E8;"> $condition </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">true</span><span style="color: #E1E4E8;">)  </span><span style="color: #6A737D;">// výchozí true </span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowsElement</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $tag): </span><span style="color: #F97583;">bool</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowsStyle</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $property, </span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $value): </span><span style="color: #F97583;">bool</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">allowsClass</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $class): </span><span style="color: #F97583;">bool</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">filterClasses</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $value): </span><span style="color: #F97583;">?string</span><span style="color: #E1E4E8;">      </span><span style="color: #6A737D;">// atribut class jen s povolenými tokeny</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">sanitizeLinkUrl</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $url)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">?string</span><span style="color: #E1E4E8;">      </span><span style="color: #6A737D;">// null, když se URL nesmí uložit</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">sanitizeMediaUrl</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $url)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">?string</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">getAttributeRules</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">array</span><span style="color: #E1E4E8;">                 </span><span style="color: #6A737D;">// tag =&gt; atribut =&gt; list&lt;AttributeRule&gt;</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">sanitizeAttributeValue</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $tag, </span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $attribute, </span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $value): </span><span style="color: #F97583;">?string</span></div></code></pre>
+<h2 id="souvisejici">Související</h2>
+<ul>
+<li><a href="../../../forms/fields/tiptap-editor/#sanitizace">TiptapEditor → Sanitizace</a></li>
+<li><a href="../../../forms/fields/tiptap-editor/#vlastni-uzly-a-znacky">TiptapEditor → Vlastní uzly a značky</a></li>
+<li><a href="../../../forms/fields/rich-editor/#sanitizace">RichEditor → Sanitizace</a></li>
+<li><a href="../../infolists/entries/#htmlentry">HtmlEntry</a></li>
+<li><a href="../../../table/columns/text/#bohaty-obsah-se-zminkami">TextColumn → Bohatý obsah</a></li>
+</ul>
+
+                                                    <nav class="page-nav" aria-label="Stránkování">
+                                                                    <a class="page-nav-link is-prev" href="../blade-components/">
+                                        <span>← Předchozí</span>
+                                        <strong>Blade komponenty</strong>
+                                    </a>
+                                
+                                                                    <a class="page-nav-link is-next" href="../../actions/">
+                                        <span>Další →</span>
+                                        <strong>Akce</strong>
+                                    </a>
+                                                            </nav>
+                                            </article>
+
+                                            <aside class="page-toc">
+                            <p class="toc-title">Na této stránce</p>
+                            <ul>
+                                                                    <li class="level-2">
+                                        <a href="#jak-to-funguje">
+                                            Jak to funguje                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#zakladni-pouziti">
+                                            Základní použití                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#zuzeni-a-rozsireni">
+                                            Zúžení a rozšíření                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#pravidla-atributu">
+                                            Pravidla atributů                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#rozsireni-aplikace">
+                                            Rozšíření aplikace                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#schemata-url">
+                                            Schémata URL                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#styly-a-tridy">
+                                            Styly a třídy                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#prepinace-sanitizace">
+                                            Přepínače sanitizace                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#vymena-sanitizeru">
+                                            Výměna sanitizéru                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#rozsireny-priklad">
+                                            Rozšířený příklad                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#htmlpolicy-api">
+                                            HtmlPolicy API                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#souvisejici">
+                                            Související                                        </a>
+                                    </li>
+                                                            </ul>
+                        </aside>
+                                    </div>
+            </div>
+
+            <button class="back-to-top" type="button" data-back-to-top aria-label="Zpět nahoru">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+            </button>
+        </main>
+    </div>
+</body>
+</html>
