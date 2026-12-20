@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en" data-search-index="../../search-index.json">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tree | WireStack Docs</title>
+    <meta name="description" content="Records under parents — a menu or a page tree, nodes dragged up, down, in and out, with the order among siblings kept and every move checked on the server.">
+    <link rel="canonical" href="https://wirestack.nyoncode.cz/sortable/tree/">
+    <link rel="alternate" hreflang="en" href="https://wirestack.nyoncode.cz/sortable/tree/">
+    <link rel="alternate" hreflang="cs" href="https://wirestack.nyoncode.cz/cs/sortable/tree/">
+    <link rel="alternate" hreflang="x-default" href="https://wirestack.nyoncode.cz/sortable/tree/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WireStack Docs">
+    <meta property="og:locale" content="en">
+    <meta property="og:title" content="Tree | WireStack Docs">
+    <meta property="og:description" content="Records under parents — a menu or a page tree, nodes dragged up, down, in and out, with the order among siblings kept and every move checked on the server.">
+    <meta property="og:url" content="https://wirestack.nyoncode.cz/sortable/tree/">
+    <meta property="og:image" content="https://wirestack.nyoncode.cz/assets/previews/tree-dragging.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://wirestack.nyoncode.cz/assets/previews/tree-dragging.png">
+    <meta name="twitter:title" content="Tree | WireStack Docs">
+    <meta name="twitter:description" content="Records under parents — a menu or a page tree, nodes dragged up, down, in and out, with the order among siblings kept and every move checked on the server.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <script>
+        // Remember the locale the visitor is actually reading — explicit
+        // navigation always wins and refreshes the stored preference.
+        (function () {
+            try {
+                var s = {"storageKey":"wire-docs-locale","maxAgeDays":90,"current":"en","default":"en","paths":{"en":"","cs":"cs"}};
+                if (s.storageKey) {
+                    localStorage.setItem(s.storageKey, JSON.stringify({ code: s.current, ts: Date.now() }));
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('wire-docs-theme');
+                var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <script>
+        // Opt into entrance/scroll motion unless the visitor prefers less of it.
+        try {
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('has-motion');
+            }
+        } catch (e) {}
+    </script>
+    <script defer src="../../assets/gsap.min.js"></script>
+    <script defer src="../../assets/scrolltrigger.min.js"></script>
+    <script defer src="../../assets/site.js"></script>
+</head>
+<body
+    class="docs-body"
+    data-copy-label="Copy"
+    data-copied-label="Copied"
+    data-copy-aria-label="Copy code"
+>
+    <div class="site-shell">
+        <aside class="site-sidebar" data-sidebar>
+            <div class="sidebar-header">
+                <a class="brand-link" href="../../">
+                    <span class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><defs><linearGradient id="ws-mark-g0" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><linearGradient id="ws-mark-g1" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#EDAD20"/><stop offset="0.1" stop-color="#ECA61B"/><stop offset="0.2" stop-color="#ECA016"/><stop offset="0.3" stop-color="#EA9810"/><stop offset="0.4" stop-color="#E98E0D"/><stop offset="0.5" stop-color="#EB810E"/><stop offset="0.6" stop-color="#EC7413"/><stop offset="0.7" stop-color="#EC6819"/><stop offset="0.8" stop-color="#E85827"/><stop offset="0.9" stop-color="#E54937"/><stop offset="1.0" stop-color="#E4423F"/></linearGradient><linearGradient id="ws-mark-g2" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><linearGradient id="ws-mark-g3" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#EDAD20"/><stop offset="0.1" stop-color="#ECA61B"/><stop offset="0.2" stop-color="#ECA016"/><stop offset="0.3" stop-color="#EA9810"/><stop offset="0.4" stop-color="#E98E0D"/><stop offset="0.5" stop-color="#EB810E"/><stop offset="0.6" stop-color="#EC7413"/><stop offset="0.7" stop-color="#EC6819"/><stop offset="0.8" stop-color="#E85827"/><stop offset="0.9" stop-color="#E54937"/><stop offset="1.0" stop-color="#E4423F"/></linearGradient><linearGradient id="ws-mark-g4" gradientUnits="userSpaceOnUse" x1="46" y1="4" x2="34" y2="60"><stop offset="0.0" stop-color="#FBBF24"/><stop offset="0.1" stop-color="#FAB81F"/><stop offset="0.2" stop-color="#F9B11A"/><stop offset="0.3" stop-color="#F7A913"/><stop offset="0.4" stop-color="#F5A00C"/><stop offset="0.5" stop-color="#F6920D"/><stop offset="0.6" stop-color="#F78210"/><stop offset="0.7" stop-color="#F97615"/><stop offset="0.8" stop-color="#F66622"/><stop offset="0.9" stop-color="#F25532"/><stop offset="1.0" stop-color="#EF4444"/></linearGradient><filter id="ws-mark-sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter><clipPath id="ws-mark-c0"><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z"/></clipPath><clipPath id="ws-mark-c1"><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z"/></clipPath><clipPath id="ws-mark-c3"><path d="M23.16 31.39A1.01 1.01 0 0 1 23.92 31.39L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L43.23 55.11A1.01 1.01 0 0 1 42.46 55.12L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z"/></clipPath><linearGradient id="ws-mark-x0" gradientUnits="userSpaceOnUse" x1="30.0" y1="0" x2="34.5" y2="0"><stop offset="0" stop-color="#D35A0A" stop-opacity="0"/><stop offset="1" stop-color="#D35A0A" stop-opacity=".12"/></linearGradient></defs><path d="M46.21 41.01A1.01 1.01 0 0 1 46.99 41.01L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L30.52 60.45A5.92 5.92 0 0 1 22.77 57.28L22.77 57.28A5.92 5.92 0 0 1 25.93 49.53Z" fill="url(#ws-mark-g4)"/><path d="M23.16 31.39A1.01 1.01 0 0 1 23.92 31.39L51.91 43.06A4.55 4.55 0 0 1 51.92 51.46L43.23 55.11A1.01 1.01 0 0 1 42.46 55.12L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" fill="url(#ws-mark-g3)"/><g clip-path="url(#ws-mark-c3)"><path d="M42.83 23.42A1.01 1.01 0 0 1 43.59 23.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L23.22 47.09A1.01 1.01 0 0 1 22.46 47.10L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" transform="translate(0 3.2)" fill="#C2380F" filter="url(#ws-mark-sh)"/></g><path d="M42.83 23.42A1.01 1.01 0 0 1 43.59 23.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L23.22 47.09A1.01 1.01 0 0 1 22.46 47.10L13.99 43.70A4.63 4.63 0 0 1 13.97 35.11Z" fill="url(#ws-mark-g2)"/><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" fill="url(#ws-mark-g1)"/><g clip-path="url(#ws-mark-c1)"><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" transform="translate(0 3.2)" fill="#D35A0A" filter="url(#ws-mark-sh)"/></g><path d="M46.74 4.17A5.67 5.67 0 0 1 54.53 9.42L54.53 15.71A3.30 3.30 0 0 1 52.48 18.77L24.64 30.18A1.01 1.01 0 0 1 23.87 30.18L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" fill="url(#ws-mark-g0)"/><path d="M21.41 14.43A1.01 1.01 0 0 1 22.17 14.43L51.83 26.89A4.49 4.49 0 0 1 51.82 35.17L43.26 38.74A1.01 1.01 0 0 1 42.45 38.72L27.14 31.52A0.00 0.00 0 0 0 27.13 31.52L14.16 26.18A4.77 4.77 0 0 1 14.18 17.35Z" clip-path="url(#ws-mark-c0)" fill="url(#ws-mark-x0)"/></svg>
+</span>
+                    <span class="brand-name">WireStack</span>
+                </a>
+                <button class="sidebar-close" type="button" data-nav-close aria-label="Close navigation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="sidebar-tools">
+                <div class="locale-switcher" data-locale-switcher>
+    <button class="locale-trigger" type="button" data-locale-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Switch language">
+        <svg class="locale-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        <span class="locale-current">English</span>
+        <svg class="locale-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="locale-menu" data-locale-menu role="listbox" hidden>
+        <p class="locale-menu-title">Language</p>
+                    <a
+                class="locale-item is-current"
+                href="../../sortable/tree/"
+                role="option"
+                aria-selected="true"
+                data-locale-code="en"
+            >
+                <span class="locale-item-label">English</span>
+                                    <svg class="locale-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            </a>
+                    <a
+                class="locale-item"
+                href="../../cs/sortable/tree/"
+                role="option"
+                aria-selected="false"
+                data-locale-code="cs"
+            >
+                <span class="locale-item-label">Čeština</span>
+                            </a>
+            </div>
+</div>
+                <div class="version-switcher" data-version-switcher>
+    <button class="version-trigger" type="button" data-version-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Switch documentation version">
+        <span class="version-current">v2.x</span>
+        <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="version-menu" data-version-menu role="listbox" hidden>
+        <p class="version-menu-title">Version</p>
+                                    <a class="version-item is-current" href="../../" role="option" aria-selected="true">
+                    <span class="version-item-label">v2.x</span>
+                                            <span class="version-tag is-current">Latest</span>
+                                    </a>
+                        </div>
+</div>
+            </div>
+
+            <nav class="sidebar-nav">
+            <section class="nav-section">
+            <h2>Start Here</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../documentation/">
+                                Wire Documentation                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/installation/">
+                                Installing Wire                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/getting-started/">
+                                Getting Started                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/configuration/">
+                                Configuration                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/authorization/">
+                                Authorization                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/theming/">
+                                Theming &amp; Customization                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/testing/">
+                                Testing                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/cookbook/">
+                                Cookbook                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/error-handling/">
+                                Error Handling                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/troubleshooting/">
+                                Troubleshooting                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/upgrade/">
+                                Upgrade Guide                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../start/project-map/">
+                                Project Map                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Forms</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../forms/overview/">
+                                Wire Forms                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../forms/validation/">
+                                Form Validation                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../forms/reactive-fields/">
+                                Reactive Fields                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../forms/save-lifecycle/">
+                                Save Lifecycle                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../forms/autosave/">
+                                Autosave                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../forms/custom-fields/">
+                                Extending Forms                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Fields</span>
+                                <span class="nav-group-count">35</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/">
+                                            Form Fields                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/alert/">
+                                            Alert                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/belongs-to-select/">
+                                            BelongsToSelect                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/builder/">
+                                            Builder                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/button/">
+                                            Button                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/checkbox/">
+                                            Checkbox                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/checkbox-list/">
+                                            CheckboxList                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/code-editor/">
+                                            CodeEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/color-picker/">
+                                            ColorPicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/date-range-picker/">
+                                            DateRangePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/date-time-picker/">
+                                            DateTimePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/file-upload/">
+                                            FileUpload                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/hidden/">
+                                            Hidden                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/html/">
+                                            Html                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/key-value/">
+                                            KeyValue                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/markdown-editor/">
+                                            MarkdownEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/money-input/">
+                                            MoneyInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/morph-to-select/">
+                                            MorphToSelect                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/otp-input/">
+                                            OtpInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/phone-input/">
+                                            PhoneInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/placeholder/">
+                                            Placeholder                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/radio/">
+                                            Radio                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/rating/">
+                                            Rating                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/repeater/">
+                                            Repeater                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/rich-editor/">
+                                            RichEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/select/">
+                                            Select                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/signature-pad/">
+                                            SignaturePad                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/slider/">
+                                            Slider                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/tags/">
+                                            Tags                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/textarea/">
+                                            Textarea                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/text-input/">
+                                            TextInput                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/time-picker/">
+                                            TimePicker                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/tiptap-editor/">
+                                            TiptapEditor                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/toggle/">
+                                            Toggle                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../forms/fields/view-field/">
+                                            ViewField                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Table</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../table/overview/">
+                                Wire Table                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Columns</span>
+                                <span class="nav-group-count">25</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/">
+                                            Columns                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/relations/">
+                                            Relation Paths &amp; Dot Notation                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/casts/">
+                                            Enum &amp; JSON Casts                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/badge/">
+                                            BadgeColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/boolean/">
+                                            BooleanColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/button/">
+                                            ButtonColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/checkbox/">
+                                            CheckboxColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/color/">
+                                            ColorColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/icon/">
+                                            IconColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/image/">
+                                            ImageColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/metric/">
+                                            MetricColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/money/">
+                                            MoneyColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/phone/">
+                                            PhoneColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/poll/">
+                                            PollColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/rating/">
+                                            RatingColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/select/">
+                                            SelectColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/split/">
+                                            SplitColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/stacked/">
+                                            StackedColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/tags/">
+                                            TagsColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/text/">
+                                            TextColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/text-input/">
+                                            TextInputColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/toggle/">
+                                            ToggleColumn                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/editing/">
+                                            Editing &amp; Column-Level Filters                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/fill-handle/">
+                                            Fill Handle (Excel-style AutoFill)                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/columns/patterns/">
+                                            Patterns &amp; Recipes                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Filters</span>
+                                <span class="nav-group-count">12</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/">
+                                            Filters                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/date/">
+                                            DateFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/number-range/">
+                                            NumberRangeFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/query-builder/">
+                                            QueryBuilderFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/select/">
+                                            SelectFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/ternary/">
+                                            TernaryFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/text/">
+                                            TextFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/trashed/">
+                                            TrashedFilter                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/relationships/">
+                                            Relationship &amp; Sub-Row Filters                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/column-level/">
+                                            Column-Level Filters                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/custom/">
+                                            Custom Filter Class                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../table/filters/patterns/">
+                                            Patterns &amp; Recipes                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/actions/">
+                                Table Actions                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/record-actions/">
+                                Record Actions                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/selection/">
+                                Selecting Rows                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/gestures/">
+                                The Gesture Layer                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/inactive-records/">
+                                Inactive Records                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/exports/">
+                                Table Exports                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/imports/">
+                                Table Imports                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/summaries/">
+                                Summaries                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/grouping/">
+                                Row Grouping                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/sub-rows/">
+                                Sub-Rows                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/relation-managers/">
+                                Relation Managers                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/data-sources/">
+                                Data Sources                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/notifications/">
+                                Table Notifications                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../table/advanced/">
+                                Advanced Features                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Core</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../core/overview/">
+                                Wire Core                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Foundation</span>
+                                <span class="nav-group-count">6</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../core/foundation/">
+                                            Foundation                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/foundation/icons/">
+                                            Icons                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/foundation/colors/">
+                                            Colors                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/foundation/enums/">
+                                            Enums                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/foundation/blade-components/">
+                                            Blade Components                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/foundation/html-policy/">
+                                            HtmlPolicy                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Actions</span>
+                                <span class="nav-group-count">7</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../core/actions/">
+                                            Actions                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/actions/modals/">
+                                            Action Modals                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/actions/lifecycle/">
+                                            Lifecycle And Queues                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/actions/appearance/">
+                                            Buttons And Appearance                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/actions/standalone/">
+                                            Actions Outside A Table                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/actions/preview/">
+                                            PreviewAction                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/actions/workflow/">
+                                            Workflow And Transitions                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../core/modals/">
+                                Modals                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Notifications</span>
+                                <span class="nav-group-count">5</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../core/notifications/">
+                                            Notifications                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/notifications/toasts/">
+                                            Toasts                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/notifications/persistent/">
+                                            Persistent Notifications                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/notifications/usage/">
+                                            Where To Send From                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/notifications/custom-drivers/">
+                                            Custom Drivers                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Widgets</span>
+                                <span class="nav-group-count">7</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../core/widgets/">
+                                            Widgets                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/widgets/stats/">
+                                            Stats                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/widgets/charts/">
+                                            Charts                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/widgets/progress/">
+                                            ProgressWidget                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/widgets/list/">
+                                            ListWidget                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/widgets/custom/">
+                                            Tables And Custom Views                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/widgets/dashboards/">
+                                            Dashboards                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Infolists</span>
+                                <span class="nav-group-count">3</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../core/infolists/">
+                                            Infolists                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/infolists/entries/">
+                                            Entries                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/infolists/actions/">
+                                            Infolist Actions                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../core/record-panels/">
+                                Editable Panels                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Schema</span>
+                                <span class="nav-group-count">9</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/overview/">
+                                            Schema                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/layout/fieldset/">
+                                            Fieldset                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/layout/flex/">
+                                            Flex                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/layout/grid/">
+                                            Grid                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/layout/section/">
+                                            Section                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/layout/tabs/">
+                                            Tabs                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/layout/wizard/">
+                                            Wizard                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/callout/">
+                                            Callout                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/schema/empty-state/">
+                                            Empty State                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../core/global-search/">
+                                Global Search                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../core/tours/">
+                                Tour                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../core/tour-step/">
+                                TourStep                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../core/tour-welcome/">
+                                TourWelcome                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../core/audit/">
+                                Audit Log                            </a>
+                        </li>
+                                                                                <li class="nav-group" data-nav-group>
+                            <button class="nav-group-toggle" type="button" aria-expanded="false">
+                                <span class="nav-group-label">Plugins</span>
+                                <span class="nav-group-count">5</span>
+                                <span class="nav-group-chevron" aria-hidden="true"></span>
+                            </button>
+                            <ul>
+                                                                    <li>
+                                        <a class="" href="../../core/plugins/">
+                                            Plugins                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/plugins/registration/">
+                                            Registering Plugins                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/plugins/hooks/">
+                                            Hooks                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/plugins/extending/">
+                                            Extending Surfaces                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="" href="../../core/plugins/examples/">
+                                            Examples And Testing                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Panels</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../panels/overview/">
+                                Panels                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../panels/resources/">
+                                Resources                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../panels/pages/">
+                                Pages                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../panels/navigation/">
+                                Navigation                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../panels/clusters/">
+                                Clusters                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../panels/routing/">
+                                Routing                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../panels/tenancy/">
+                                Tenancy                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../panels/modules/">
+                                Modules                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../panels/cli/">
+                                Command Line                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Admin</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../admin/overview/">
+                                The Admin Shell                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../admin/layout/">
+                                The Layout                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../admin/sidebar/">
+                                The Sidebar                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../admin/branding/">
+                                Branding And Theme                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Modules</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../modules/">
+                                Ready-Made Modules                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modules/users/">
+                                The Users Module                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modules/teams-and-two-factor/">
+                                Teams and Two-Factor                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modules/auth/">
+                                The Auth Module                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modules/settings/">
+                                The Settings Module                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modules/tenants/">
+                                The Companies Module                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modules/notifications/">
+                                The Notifications Module                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modules/audit/">
+                                The Audit Module                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../modules/media/">
+                                The Media Module                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Sortable</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../overview/">
+                                Introduction                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../installation/">
+                                Installation                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../row-sorting/">
+                                Row Reordering                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../column-sorting/">
+                                Column Reordering                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../board/">
+                                Board                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="is-active" href="./">
+                                Tree                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../customization/">
+                                Customization                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../advanced/">
+                                Advanced Usage                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../api-reference/">
+                                API Reference                            </a>
+                        </li>
+                                                </ul>
+        </section>
+            <section class="nav-section">
+            <h2>Boost</h2>
+            <ul>
+                                                            <li>
+                            <a class="" href="../../boost/overview/">
+                                Introduction                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../boost/installation/">
+                                Installation                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../boost/mcp-tools/">
+                                MCP Server &amp; Tools                            </a>
+                        </li>
+                                                                                <li>
+                            <a class="" href="../../boost/guidelines-and-skills/">
+                                Guidelines &amp; Skills                            </a>
+                        </li>
+                                                </ul>
+        </section>
+    </nav>
+        </aside>
+
+        <div class="site-overlay" data-nav-close></div>
+
+        <main class="site-main">
+            <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+            <header class="topbar">
+                <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open navigation">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div class="search-shell" data-search-root>
+                    <input
+                        type="search"
+                        class="search-input"
+                        placeholder="Search documentation…"
+                        autocomplete="off"
+                        spellcheck="false"
+                        data-search-input
+                    >
+                    <span class="search-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
+                    <button class="search-cancel" type="button" data-search-close>Cancel</button>
+                    <div
+                        class="search-results"
+                        data-search-results
+                        data-empty-title="No matches"
+                        data-empty-hint="Try a package name, field type, or API term."
+                        hidden
+                    ></div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button search-trigger" type="button" data-search-open aria-label="Search documentation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </button>
+                    <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                </div>
+            </header>
+            <div class="search-backdrop" data-search-close></div>
+
+            <div class="page-body">
+                <div class="content-shell">
+                    <article class="docs-article">
+                                                <div class="page-hero">
+                            <nav class="breadcrumb" aria-label="Breadcrumb">
+                                <a href="../../">Docs</a>
+                                <span class="sep">/</span>
+                                <span class="current">Sortable</span>
+                            </nav>
+                            <p class="eyebrow">Sortable</p>
+                            <h1>Tree</h1>
+                                                            <p class="lead">Records under parents — a menu or a page tree, nodes dragged up, down, in and out, with the order among siblings kept and every move checked on the server.</p>
+                            
+                        </div>
+
+                                                    <details class="mobile-toc">
+                                <summary>
+                                    <span class="mobile-toc-label">On this page</span>
+                                    <svg class="mobile-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </summary>
+                                <ul>
+                                                                            <li class="level-2">
+                                            <a href="#how-it-works">How It Works</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#basic-usage">Basic Usage</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#nodes">Nodes</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#columns-and-scope">Columns And Scope</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#depth-and-opening">Depth And Opening</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#who-may-move-what">Who May Move What</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#nested-sets">Nested Sets</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#large-trees">Large Trees</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#extended-example">Extended Example</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#tree-api">Tree API</a>
+                                        </li>
+                                                                            <li class="level-2">
+                                            <a href="#related">Related</a>
+                                        </li>
+                                                                    </ul>
+                            </details>
+                        
+                        
+<p>A tree shows records under their parents — the items of a menu, the pages of a
+site — and lets a user rearrange them: drag a node up or down among its
+siblings, drag it sideways to put it inside the node above or take it out of its
+parent, or do the same from the keyboard. Like a <a href="../board/">board</a>, it is a
+surface declared once and rendered by the component that hosts it.</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireSortable\Tree\Tree</span><span style="color: #E1E4E8;">;</span></div></code></pre>
+<h2 id="how-it-works">How It Works</h2>
+<p><strong>The declaration and the host are separate.</strong> <code>Tree</code> says which records are the
+nodes, which column holds a node's parent, which column holds its place among its
+siblings, and what a node shows. <code>WithTree</code>, composed into any Livewire component,
+renders it and answers a move. A tree page is a
+<a href="../../panels/pages/#a-page-of-your-own"><code>Page</code></a> that composes <code>WithTree</code>.</p>
+<p><strong>The data is an adjacency list by default.</strong> Every record carries its parent's
+key (<code>parent_id</code>, null for a root) and a position among its siblings (the order
+column). The order is per sibling list, numbered <code>1..n</code>. A nested set
+(<code>_lft</code>/<code>_rgt</code>, as kalnoy/nestedset keeps it) plugs in through one contract — see
+<a href="#nested-sets">Nested Sets</a>.</p>
+<p><strong>One query reads the tree; only open nodes are drawn.</strong> Depth, height and
+whether a node has children are properties of the whole tree, so every record of
+the tree's <code>query()</code> is read once. What is cut down is the HTML: the children of a
+closed node are not rendered at all. Open and closed is the component's state
+(<code>$treeToggled</code>), so a toggle is a round trip, and a large tree opened to its
+first levels with <code>expandedDepth()</code> costs those levels' rows, not all of them.</p>
+<p><strong>The list is flat.</strong> Each visible node is one <code>&lt;li role="treeitem"&gt;</code> carrying
+<code>aria-level</code>, <code>aria-posinset</code> and <code>aria-setsize</code>, inside one <code>&lt;ul role="tree"&gt;</code>.
+That is the form of the ARIA tree pattern a screen reader reads levels from, and
+it is what lets one drag list move a node across levels.</p>
+<p><strong>A drag ends in a parent and a position.</strong> The browser moves the node vertically
+like any sortable list, and reads how far it was dragged sideways: one level per
+1.5rem, never deeper than one below the row above it, never shallower than the
+row below it, and never so deep that the node's own descendants would pass
+<code>maxDepth()</code>. The placeholder shows that level while the pointer moves. On the
+drop the nearest row one level up is the new parent, and the rows at the same
+level between the two are the siblings before it. The node's open children travel
+with it.</p><figure class="doc-preview"><img src="../../assets/previews/tree-dragging.png" class="shot-light" alt="Blog dragged under Contact and to the right: the placeholder shows the level the drop would take." width="2560" height="1452" loading="lazy" decoding="async"><img src="../../assets/previews/tree-dragging-dark.png" class="shot-dark" alt="Blog dragged under Contact and to the right: the placeholder shows the level the drop would take." width="2560" height="1452" loading="lazy" decoding="async"><figcaption>Blog dragged under Contact and to the right: the placeholder shows the level the drop would take.</figcaption></figure><p><strong>The keyboard follows the ARIA tree pattern.</strong> The tree is one tab stop. ArrowUp
+and ArrowDown move the focus, Home and End go to the first and last node,
+ArrowRight opens a closed node or enters an open one, ArrowLeft closes an open
+node or goes to the parent, and Enter follows the node's link. With Shift the same
+arrows move the focused node: up and down among its siblings, right into the
+sibling above as its last child, left out of its parent to just after it. A
+keyboard move sends only the step; the server works out where it lands from the
+whole tree, so the children of a closed node count as much as open ones. The
+focus stays on the node through the re-render.</p>
+<p><strong>Every move is checked on the server, inside one transaction.</strong> <code>WithTree</code> looks
+the node and the new parent up through the tree's own query (a key the tree would
+not show is refused), asks <code>canMoveTreeNode()</code>, and hands the move to
+<code>MoveTreeNode</code>, which reads the whole tree under a row lock and refuses:</p>
+<ol>
+<li>a parent outside the tree's query;</li>
+<li>a node that no longer has the parent the browser drew it under — another
+user moved it in the meantime, so the move is refused rather than applied to
+a tree the user no longer has in front of them;</li>
+<li>a parent that lies inside the node — the move would close a loop and detach
+the branch from the root;</li>
+<li>a depth past <code>maxDepth()</code>, counting the deepest descendant the node carries.</li>
+</ol>
+<p>A refused move writes nothing: the next render puts the node back where it was,
+and the status line under the tree (<code>role="status"</code>, read out by a screen reader)
+says why. The lock covers every row of the tree rather than the two sibling lists
+on purpose — two moves that are each valid alone, A under B and B under A, make a
+loop together, and only a lock both wait on keeps the second from deciding on the
+tree as it was before the first.</p><figure class="doc-preview"><img src="../../assets/previews/tree-refused.png" class="shot-light" alt="Products moved into Home would make a fourth level; nothing moves and the status line under the tree says why." width="2560" height="1452" loading="lazy" decoding="async"><img src="../../assets/previews/tree-refused-dark.png" class="shot-dark" alt="Products moved into Home would make a fourth level; nothing moves and the status line under the tree says why." width="2560" height="1452" loading="lazy" decoding="async"><figcaption>Products moved into Home would make a fourth level; nothing moves and the status line under the tree says why.</figcaption></figure><p><strong>The write keeps sibling lists contiguous.</strong> The node takes its new parent and
+place; the siblings it joins are numbered <code>1..n</code> around it, and the siblings it
+left close the gap. Gaps and ties written by something else are repaired the
+first time that list is touched. Only rows whose number changes are written. The
+moved node is <code>save()</code>d, so its own model events fire — the place to recompute a
+page's URL when its parent changes. Its siblings go out in a single <code>CASE</code> update,
+unless something listens to the model's <code>saving</code>, <code>saved</code>, <code>updating</code> or <code>updated</code>
+events; then each sibling is saved as a model, one by one, so the listener keeps
+hearing about them. That is the same rule a <a href="../board/">board</a> follows.</p>
+<p><strong>What a node is moved to opens.</strong> After a move into a closed node, that node is
+opened, so the user sees where the item went.</p>
+<h2 id="basic-usage">Basic Usage</h2>
+<pre class="torchlight has-focus-lines" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WirePanels\Pages\Page</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireSortable\Concerns\WithTree</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireSortable\Tree\Tree</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #F97583;">final</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">class</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">MenuTree</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">extends</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">Page</span></div><div class='line'><span style="color: #E1E4E8;">{</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">WithTree</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line line-focus'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">protected</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">static</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $view </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> </span><span style="color: #9ECBFF;">&#39;wire-sortable::tree.content&#39;</span><span style="color: #E1E4E8;">;   </span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">protected</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">?string</span><span style="color: #E1E4E8;"> $title </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> </span><span style="color: #9ECBFF;">&#39;Site menu&#39;</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line line-focus'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">public</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">tree</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">Tree</span><span style="color: #E1E4E8;"> $tree)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">Tree</span><span style="color: #E1E4E8;">                           </span></div><div class='line line-focus'><span style="color: #E1E4E8;">    {</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        </span><span style="color: #F97583;">return</span><span style="color: #E1E4E8;"> $tree</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">model</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">MenuItem</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">label</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;Site menu&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">orderColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;position&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">maxDepth</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">3</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeTitle</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;title&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeDescription</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;url&#39;</span><span style="color: #E1E4E8;">);</span></div><div class='line line-focus'><span style="color: #E1E4E8;">    }                                                                 </span></div><div class='line'><span style="color: #E1E4E8;">}</span></div></code></pre><figure class="doc-preview"><img src="../../assets/previews/tree-basic.png" class="shot-light" alt="A three-level site menu: drag handles, open nodes with their children indented under them, and each node’s URL beside its title." width="2560" height="1452" loading="lazy" decoding="async"><img src="../../assets/previews/tree-basic-dark.png" class="shot-dark" alt="A three-level site menu: drag handles, open nodes with their children indented under them, and each node’s URL beside its title." width="2560" height="1452" loading="lazy" decoding="async"></figure><p>The table needs a nullable parent column and an order column:</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #79B8FF;">Schema</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">create</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;menu_items&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">Blueprint</span><span style="color: #E1E4E8;"> $table)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">void</span><span style="color: #E1E4E8;"> {</span></div><div class='line'><span style="color: #E1E4E8;">    $table</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">id</span><span style="color: #E1E4E8;">();</span></div><div class='line'><span style="color: #E1E4E8;">    $table</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">string</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;title&#39;</span><span style="color: #E1E4E8;">);</span></div><div class='line'><span style="color: #E1E4E8;">    $table</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">foreignId</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;parent_id&#39;</span><span style="color: #E1E4E8;">)</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nullable</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">index</span><span style="color: #E1E4E8;">();</span></div><div class='line'><span style="color: #E1E4E8;">    $table</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">unsignedInteger</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;position&#39;</span><span style="color: #E1E4E8;">)</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">default</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">0</span><span style="color: #E1E4E8;">);</span></div><div class='line'><span style="color: #E1E4E8;">    $table</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">timestamps</span><span style="color: #E1E4E8;">();</span></div><div class='line'><span style="color: #E1E4E8;">});</span></div></code></pre>
+<h2 id="nodes">Nodes</h2>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeTitle</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;title&#39;</span><span style="color: #E1E4E8;">)                                      </span><span style="color: #6A737D;">// an attribute, or fn (MenuItem $item) =&gt; …</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeDescription</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">MenuItem</span><span style="color: #E1E4E8;"> $item) =&gt; $item</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">url)      </span><span style="color: #6A737D;">// the muted line beside the title</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeUrl</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">MenuItem</span><span style="color: #E1E4E8;"> $item) =&gt; </span><span style="color: #B392F0;">route</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;menu-items.edit&#39;</span><span style="color: #E1E4E8;">, $item))   </span><span style="color: #6A737D;">// the title becomes a wire:navigate link</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">label</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;Main menu&#39;</span><span style="color: #E1E4E8;">)                                      </span><span style="color: #6A737D;">// what a screen reader calls the tree</span></div></code></pre>
+<p>A closed node shows how many children it holds. A tree with no records draws an
+empty state instead of an empty list.</p>
+<h2 id="columns-and-scope">Columns And Scope</h2>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">parentColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;parent_id&#39;</span><span style="color: #E1E4E8;">)     </span><span style="color: #6A737D;">// default &#39;parent_id&#39;; null in it is a root</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">orderColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;position&#39;</span><span style="color: #E1E4E8;">)       </span><span style="color: #6A737D;">// default config(&#39;wire-sortable.order_column&#39;), &#39;sort_order&#39;</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">query</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">Builder</span><span style="color: #E1E4E8;"> $query) =&gt; $query</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">where</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;menu_id&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #79B8FF;">$this</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">menuId))</span></div></code></pre>
+<p><code>query()</code> is the tree's scope for reading <strong>and</strong> for writing: a node outside it
+is not drawn, cannot be moved by naming its key, and cannot be a parent. Several
+trees in one table — one per menu, one per site — are one <code>query()</code> each. A node
+whose parent the query narrows away is drawn at the root, and so is a node caught
+in a loop that something else wrote into the column, so it can be seen and moved
+back into place.</p>
+<h2 id="depth-and-opening">Depth And Opening</h2>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">maxDepth</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">3</span><span style="color: #E1E4E8;">)          </span><span style="color: #6A737D;">// levels: 1 is a flat list, null (default) no limit</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">expandedDepth</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">1</span><span style="color: #E1E4E8;">)     </span><span style="color: #6A737D;">// levels open on first render: null (default) all, 0 only the roots showing</span></div></code></pre><figure class="doc-preview"><img src="../../assets/previews/tree-collapsed.png" class="shot-light" alt="The roots open; a node a level down stays closed and shows how many children it holds." width="2560" height="1252" loading="lazy" decoding="async"><img src="../../assets/previews/tree-collapsed-dark.png" class="shot-dark" alt="The roots open; a node a level down stays closed and shows how many children it holds." width="2560" height="1252" loading="lazy" decoding="async"></figure><p><code>maxDepth()</code> counts levels, roots included: with <code>maxDepth(3)</code> a root may have
+children and grandchildren. A move is measured with everything the node carries,
+so a node with two levels under it can only go where three more levels fit.</p>
+<h2 id="who-may-move-what">Who May Move What</h2>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">reorderable</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> () =&gt; </span><span style="color: #B392F0;">auth</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">user</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">can</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;reorder&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #79B8FF;">MenuItem</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">))</span></div></code></pre><figure class="doc-preview"><img src="../../assets/previews/tree-readonly.png" class="shot-light" alt="The same menu without drag handles: it is read, not moved." width="2560" height="1452" loading="lazy" decoding="async"><img src="../../assets/previews/tree-readonly-dark.png" class="shot-dark" alt="The same menu without drag handles: it is read, not moved." width="2560" height="1452" loading="lazy" decoding="async"></figure><p><code>reorderable()</code> decides whether the tree can be rearranged at all. It is read on
+render — a tree that is not reorderable draws no drag handles and no keyboard
+moves — and again on every move, so a browser that sends one anyway is refused.
+For a decision per move, override the host's hook:</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">protected</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">canMoveTreeNode</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">Model</span><span style="color: #E1E4E8;"> $record, </span><span style="color: #F97583;">?</span><span style="color: #79B8FF;">Model</span><span style="color: #E1E4E8;"> $parent)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">bool</span></div><div class='line'><span style="color: #E1E4E8;">{</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">return</span><span style="color: #E1E4E8;"> $parent </span><span style="color: #F97583;">===</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">null</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">||</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">!</span><span style="color: #E1E4E8;"> $parent</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">is_locked;   </span><span style="color: #6A737D;">// nothing goes under a locked page</span></div><div class='line'><span style="color: #E1E4E8;">}</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #F97583;">protected</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">treeNodeMoved</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">Model</span><span style="color: #E1E4E8;"> $record, </span><span style="color: #F97583;">?string</span><span style="color: #E1E4E8;"> $from, </span><span style="color: #F97583;">?string</span><span style="color: #E1E4E8;"> $to)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">void</span></div><div class='line'><span style="color: #E1E4E8;">{</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #79B8FF;">Notification</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">make</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">title</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&quot;{</span><span style="color: #E1E4E8;">$record</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">title</span><span style="color: #9ECBFF;">} moved&quot;</span><span style="color: #E1E4E8;">)</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">send</span><span style="color: #E1E4E8;">();</span></div><div class='line'><span style="color: #E1E4E8;">}</span></div></code></pre>
+<p><code>$parent</code> is null for a move to the root; <code>$from</code> and <code>$to</code> are the old and the
+new parent's keys.</p>
+<h2 id="nested-sets">Nested Sets</h2>
+<p>A nested set keeps <code>_lft</code>/<code>_rgt</code> boundaries beside the parent column, and moving
+a node rewrites them across the tree. The checks above stay the tree's; only the
+write changes. Implement <code>MovesTreeNodes</code> and pass it to <code>moveUsing()</code>:</p>
+<pre class="torchlight has-focus-lines" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireSortable\Contracts\MovesTreeNodes</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireSortable\Tree\TreeMove</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #F97583;">final</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">class</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">NestedSetMover</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">implements</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">MovesTreeNodes</span></div><div class='line'><span style="color: #E1E4E8;">{</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">public</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">move</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">TreeMove</span><span style="color: #E1E4E8;"> $move)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">void</span></div><div class='line'><span style="color: #E1E4E8;">    {</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        $node </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> $move</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">record;                                            </span></div><div class='line line-focus'><span style="color: #E1E4E8;">        $model </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> $node</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">;</span></div><div class='line line-focus'>&nbsp;</div><div class='line line-focus'><span style="color: #E1E4E8;">        </span><span style="color: #F97583;">if</span><span style="color: #E1E4E8;"> ($move</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">after</span><span style="color: #E1E4E8;">() </span><span style="color: #F97583;">!==</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">null</span><span style="color: #E1E4E8;">) {</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            $node</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">afterNode</span><span style="color: #E1E4E8;">($model</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">query</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">findOrFail</span><span style="color: #E1E4E8;">($move</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">after</span><span style="color: #E1E4E8;">()))</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">save</span><span style="color: #E1E4E8;">();</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        } </span><span style="color: #F97583;">elseif</span><span style="color: #E1E4E8;"> ($move</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">parent </span><span style="color: #F97583;">!==</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">null</span><span style="color: #E1E4E8;">) {</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            $node</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">prependToNode</span><span style="color: #E1E4E8;">($move</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">parent)</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">save</span><span style="color: #E1E4E8;">();</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        } </span><span style="color: #F97583;">elseif</span><span style="color: #E1E4E8;"> ($move</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">before</span><span style="color: #E1E4E8;">() </span><span style="color: #F97583;">!==</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">null</span><span style="color: #E1E4E8;">) {</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            $node</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">beforeNode</span><span style="color: #E1E4E8;">($model</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">query</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">findOrFail</span><span style="color: #E1E4E8;">($move</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">before</span><span style="color: #E1E4E8;">()))</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">save</span><span style="color: #E1E4E8;">();</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        } </span><span style="color: #F97583;">else</span><span style="color: #E1E4E8;"> {</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            $node</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">saveAsRoot</span><span style="color: #E1E4E8;">();</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        }                                                                 </span></div><div class='line'><span style="color: #E1E4E8;">    }</span></div><div class='line'><span style="color: #E1E4E8;">}</span></div></code></pre>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">parentColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;parent_id&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">orderColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;_lft&#39;</span><span style="color: #E1E4E8;">)            </span><span style="color: #6A737D;">// siblings in _lft order are siblings in order</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">moveUsing</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">NestedSetMover</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">)</span></div></code></pre>
+<p>A class name is resolved through the container; an instance is used as it is.
+<code>TreeMove</code> carries the <code>tree</code>, the <code>record</code>, the new <code>parent</code> (null for the root),
+the <code>position</code> among the new siblings, <code>siblings</code> (the new parent's children in
+their final order, the node among them), <code>previousParent</code> and <code>previousSiblings</code>
+(the old list with the node gone, empty when the parent did not change), and
+<code>reparents()</code>, <code>parentKey()</code>, <code>after()</code> and <code>before()</code>. The mover runs inside the
+transaction that holds the tree locked.</p>
+<h2 id="large-trees">Large Trees</h2>
+<p>The whole tree's keys and parents are read on every render and every move, so a
+tree of a few thousand nodes is fine and a tree of a hundred thousand should be
+narrowed with <code>query()</code> — per menu, per site, per section. Rendering is what
+grows with size, and <code>expandedDepth()</code> keeps it to the levels a user opens.</p>
+<h2 id="extended-example">Extended Example</h2>
+<p>A page tree for one site, beside other content, with its own guard:</p>
+<pre class="torchlight has-focus-lines" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">Illuminate\Database\Eloquent\Builder</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">Illuminate\Database\Eloquent\Model</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">Livewire\Component</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireSortable\Concerns\WithTree</span><span style="color: #E1E4E8;">;</span></div><div class='line'><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">NyonCode\WireSortable\Tree\Tree</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #F97583;">final</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">class</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">SitePages</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">extends</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">Component</span></div><div class='line'><span style="color: #E1E4E8;">{</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">use</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">WithTree</span><span style="color: #E1E4E8;">;</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">public</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">int</span><span style="color: #E1E4E8;"> $siteId;</span></div><div class='line'>&nbsp;</div><div class='line line-focus'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">public</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">tree</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">Tree</span><span style="color: #E1E4E8;"> $tree)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">Tree</span><span style="color: #E1E4E8;">                                         </span></div><div class='line line-focus'><span style="color: #E1E4E8;">    {</span></div><div class='line line-focus'><span style="color: #E1E4E8;">        </span><span style="color: #F97583;">return</span><span style="color: #E1E4E8;"> $tree</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">model</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">SitePage</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">query</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">Builder</span><span style="color: #E1E4E8;"> $query) =&gt; $query</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">where</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;site_id&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #79B8FF;">$this</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">siteId))</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">label</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;Pages&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">parentColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;parent_id&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">orderColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;position&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">maxDepth</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">5</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">expandedDepth</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">1</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">reorderable</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> () =&gt; </span><span style="color: #B392F0;">auth</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">user</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">can</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;reorder&#39;</span><span style="color: #E1E4E8;">, </span><span style="color: #79B8FF;">SitePage</span><span style="color: #F97583;">::class</span><span style="color: #E1E4E8;">))</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeTitle</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;title&#39;</span><span style="color: #E1E4E8;">)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeDescription</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">SitePage</span><span style="color: #E1E4E8;"> $page) =&gt; $page</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">path)</span></div><div class='line line-focus'><span style="color: #E1E4E8;">            </span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeUrl</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">fn</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">SitePage</span><span style="color: #E1E4E8;"> $page) =&gt; </span><span style="color: #B392F0;">route</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;pages.edit&#39;</span><span style="color: #E1E4E8;">, $page));</span></div><div class='line line-focus'><span style="color: #E1E4E8;">    }                                                                               </span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">protected</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">canMoveTreeNode</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">Model</span><span style="color: #E1E4E8;"> $record, </span><span style="color: #F97583;">?</span><span style="color: #79B8FF;">Model</span><span style="color: #E1E4E8;"> $parent)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">bool</span></div><div class='line'><span style="color: #E1E4E8;">    {</span></div><div class='line'><span style="color: #E1E4E8;">        </span><span style="color: #F97583;">return</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">!</span><span style="color: #E1E4E8;"> $record</span><span style="color: #F97583;">-&gt;</span><span style="color: #E1E4E8;">is_home;   </span><span style="color: #6A737D;">// the home page stays at the root</span></div><div class='line'><span style="color: #E1E4E8;">    }</span></div><div class='line'>&nbsp;</div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">public</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">render</span><span style="color: #E1E4E8;">()</span></div><div class='line'><span style="color: #E1E4E8;">    {</span></div><div class='line'><span style="color: #E1E4E8;">        </span><span style="color: #F97583;">return</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">view</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;livewire.site-pages&#39;</span><span style="color: #E1E4E8;">);   </span><span style="color: #6A737D;">// @include(&#39;wire-sortable::tree.tree&#39;, $this-&gt;treeViewData())</span></div><div class='line'><span style="color: #E1E4E8;">    }</span></div><div class='line'><span style="color: #E1E4E8;">}</span></div></code></pre>
+<p>A URL that follows the tree belongs on the model, where the moved node's <code>save()</code>
+reaches it:</p>
+<pre class="torchlight" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #F97583;">protected</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">static</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> </span><span style="color: #B392F0;">booted</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">void</span></div><div class='line'><span style="color: #E1E4E8;">{</span></div><div class='line'><span style="color: #E1E4E8;">    </span><span style="color: #F97583;">static::</span><span style="color: #B392F0;">saved</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">function</span><span style="color: #E1E4E8;"> (</span><span style="color: #79B8FF;">SitePage</span><span style="color: #E1E4E8;"> $page)</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">void</span><span style="color: #E1E4E8;"> {</span></div><div class='line'><span style="color: #E1E4E8;">        </span><span style="color: #F97583;">if</span><span style="color: #E1E4E8;"> ($page</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">wasChanged</span><span style="color: #E1E4E8;">(</span><span style="color: #9ECBFF;">&#39;parent_id&#39;</span><span style="color: #E1E4E8;">)) {</span></div><div class='line'><span style="color: #E1E4E8;">            </span><span style="color: #79B8FF;">RebuildPagePaths</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">dispatch</span><span style="color: #E1E4E8;">($page);</span></div><div class='line'><span style="color: #E1E4E8;">        }</span></div><div class='line'><span style="color: #E1E4E8;">    });</span></div><div class='line'><span style="color: #E1E4E8;">}</span></div></code></pre>
+<h2 id="tree-api">Tree API</h2>
+<pre class="torchlight has-focus-lines" style="background-color: #24292e; --theme-selection-background: #39414a;" data-torchlight-processed="3449c9e5e332f1dbb81505cd739fbf3f"><code class="language-php"><!-- Syntax highlighted by torchlight.dev --><div class='line'><span style="color: #79B8FF;">Tree</span><span style="color: #F97583;">::</span><span style="color: #B392F0;">make</span><span style="color: #E1E4E8;">()</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">model</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $model)                          </span><span style="color: #6A737D;">// class-string&lt;Model&gt;</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">query</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">?</span><span style="color: #79B8FF;">Closure</span><span style="color: #E1E4E8;"> $callback)                     </span><span style="color: #6A737D;">// fn (Builder $query) =&gt; $query-&gt;… — the scope to read and write</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">label</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">?string</span><span style="color: #E1E4E8;"> $label)                         </span><span style="color: #6A737D;">// aria-label of the tree — default &quot;Tree&quot;</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">parentColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $column)                  </span><span style="color: #6A737D;">//  default &#39;parent_id&#39;; null in it is a root</span></div><div class='line line-focus'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">orderColumn</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string</span><span style="color: #E1E4E8;"> $column)                   </span><span style="color: #6A737D;">//  position among siblings, 1..n — default config(&#39;wire-sortable.order_column&#39;)</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">maxDepth</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">?int</span><span style="color: #E1E4E8;"> $levels)                        </span><span style="color: #6A737D;">// levels, roots included — default null (no limit)</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">expandedDepth</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">?int</span><span style="color: #E1E4E8;"> $levels)                   </span><span style="color: #6A737D;">// levels open on first render — default null (all)</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">reorderable</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">bool|</span><span style="color: #79B8FF;">Closure</span><span style="color: #E1E4E8;"> $condition </span><span style="color: #F97583;">=</span><span style="color: #E1E4E8;"> </span><span style="color: #79B8FF;">true</span><span style="color: #E1E4E8;">)   </span><span style="color: #6A737D;">// fn () =&gt; bool — read on render and on every move</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeTitle</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string|</span><span style="color: #79B8FF;">Closure</span><span style="color: #E1E4E8;"> $title)              </span><span style="color: #6A737D;">// an attribute or fn (Model $record) =&gt; string — default &#39;id&#39;</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeDescription</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">string|</span><span style="color: #79B8FF;">Closure</span><span style="color: #F97583;">|</span><span style="color: #79B8FF;">null</span><span style="color: #E1E4E8;"> $description)</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">nodeUrl</span><span style="color: #E1E4E8;">(</span><span style="color: #F97583;">?</span><span style="color: #79B8FF;">Closure</span><span style="color: #E1E4E8;"> $url)                        </span><span style="color: #6A737D;">// fn (Model $record) =&gt; ?string</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">moveUsing</span><span style="color: #E1E4E8;">(</span><span style="color: #79B8FF;">MovesTreeNodes</span><span style="color: #F97583;">|string</span><span style="color: #E1E4E8;"> $mover)       </span><span style="color: #6A737D;">// instance or class-string — default AdjacencyList</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">getParentColumn</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">string</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">getOrderColumn</span><span style="color: #E1E4E8;">(): </span><span style="color: #F97583;">string</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">getMaxDepth</span><span style="color: #E1E4E8;">(): </span><span style="color: #F97583;">?int</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">getExpandedDepth</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">?int</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">getLabel</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">?string</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">isReorderable</span><span style="color: #E1E4E8;">()</span><span style="color: #F97583;">:</span><span style="color: #E1E4E8;"> </span><span style="color: #F97583;">bool</span></div><div class='line'><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">getQuery</span><span style="color: #E1E4E8;">(): </span><span style="color: #79B8FF;">Builder</span></div></code></pre>
+<p><code>Tree</code> also answers <code>structure(): TreeStructure</code> — the tree's shape (parents,
+children in order, depth, height) from one query — and <code>getMover(): MovesTreeNodes</code>.</p>
+<p><code>WithTree</code>: <code>tree(Tree $tree): Tree</code> (declare), <code>getTree(): Tree</code>,
+<code>moveTreeNode(mixed $key, mixed $parent, int $position, mixed $seenParent = false): void</code>
+(what a drop calls; <code>$parent</code> null or <code>''</code> for the root, <code>$position</code> from zero,
+<code>$seenParent</code> the parent the browser drew the node under, <code>false</code> to skip that
+check), <code>moveTreeNodeBy(mixed $key, string $step, mixed $seenParent = false): void</code>
+(<code>'up'|'down'|'indent'|'outdent'</code>, what Shift+arrows call),
+<code>toggleTreeNode(mixed $key): void</code>, <code>canMoveTreeNode(Model, ?Model): bool</code>,
+<code>treeNodeMoved(Model, ?string, ?string): void</code>, <code>treeViewData(): array</code>, and the
+public <code>$treeToggled</code> (keys whose open state differs from <code>expandedDepth()</code>) and
+<code>$treeStatus</code> (the status line). Views: <code>wire-sortable::tree.tree</code> (given
+<code>treeViewData()</code>) and <code>wire-sortable::tree.content</code> (the same, for a <code>Page</code>'s
+<code>$view</code>). Hook names: <code>tree</code>, <code>tree-node</code>, <code>tree-toggle</code>, <code>tree-status</code>.</p>
+<p>A refused move is a <code>TreeMoveException</code> (<code>$reason</code>: <code>'outside'</code>, <code>'stale'</code>,
+<code>'cycle'</code>, <code>'depth'</code> or <code>'forbidden'</code>) thrown by <code>MoveTreeNode</code> and turned into
+the status line by <code>WithTree</code>; call the action yourself and you catch it.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../board/">Board</a> — records in lanes, the same host pattern</li>
+<li><a href="../../panels/pages/#a-page-of-your-own">Pages</a> — the page a tree usually sits on</li>
+<li><a href="../row-sorting/">Row Reordering</a> — ordering a flat table's rows by drag</li>
+</ul>
+
+                                                    <nav class="page-nav" aria-label="Pagination">
+                                                                    <a class="page-nav-link is-prev" href="../board/">
+                                        <span>← Previous</span>
+                                        <strong>Board</strong>
+                                    </a>
+                                
+                                                                    <a class="page-nav-link is-next" href="../customization/">
+                                        <span>Next →</span>
+                                        <strong>Customization</strong>
+                                    </a>
+                                                            </nav>
+                                            </article>
+
+                                            <aside class="page-toc">
+                            <p class="toc-title">On this page</p>
+                            <ul>
+                                                                    <li class="level-2">
+                                        <a href="#how-it-works">
+                                            How It Works                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#basic-usage">
+                                            Basic Usage                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#nodes">
+                                            Nodes                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#columns-and-scope">
+                                            Columns And Scope                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#depth-and-opening">
+                                            Depth And Opening                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#who-may-move-what">
+                                            Who May Move What                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#nested-sets">
+                                            Nested Sets                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#large-trees">
+                                            Large Trees                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#extended-example">
+                                            Extended Example                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#tree-api">
+                                            Tree API                                        </a>
+                                    </li>
+                                                                    <li class="level-2">
+                                        <a href="#related">
+                                            Related                                        </a>
+                                    </li>
+                                                            </ul>
+                        </aside>
+                                    </div>
+            </div>
+
+            <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+            </button>
+        </main>
+    </div>
+</body>
+</html>
